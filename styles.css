@@ -1,0 +1,7 @@
+canvas {
+    width: 320px;
+    height: 180px;
+    border: black solid 3px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
