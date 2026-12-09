@@ -1,5 +1,7 @@
 import Camera from "./camera.js"
 import Renderer from "./renderer.js"
+import Player from "./player.js"
+import Events from "./events.js"
 
 
 export default class Game {
@@ -7,29 +9,41 @@ export default class Game {
         this.canvas = canvas
         this.ctx = canvas.getContext("2d")
 
-        this.ctx.imageSmoothingEnabled = false;
+        this.ctx.imageSmoothingEnabled = false; // dissable blur
 
         this.world = world
         this.camera =  new Camera(canvas)
         this.renderer = new Renderer(this.ctx, this.camera)
+        
+        this.player = new Player(this.ctx, this.camera)
 
-        this.player = {
-            x: 100,
-            y:  100
-        }
+        this.events = new Events(this.player) // add all event listeners
+        this.events.addAllEvents()
+
+        this.lastTime = 0
 
         this.bg = new Image()
-        this.bg.src =  "src/assets/background_test.png"
+        this.bg.src =  "src/assets/images/background_test.png"
     }
 
+    update = (timestamp) => {
+        const deltaTime = this.lastTime ? (timestamp - this.lastTime) / 1000 : 0
 
-    update = () => {
+        this.lastTime = timestamp
+
+        this.events.checkInput(deltaTime) // check if any input occured
+
         this.camera.follow(this.player)
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height)
 
-        this.drawBackground()
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height) // clear canvas
 
-        this.renderer.render(this.world)
+
+        // rendering all objects
+        this.ctx.imageSmoothingEnabled = false
+
+        this.drawBackground() // draw test background
+        this.renderer.render(this.world) // draw world tiles
+        this.player.update(deltaTime) // draw & update player
 
         requestAnimationFrame(this.update)
     }

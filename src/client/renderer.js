@@ -1,4 +1,4 @@
-import { TILE_SIZE  } from "../shared/constants.js"
+import { TILE_SIZE, DEV_TOOLS  } from "../shared/constants.js"
 
 export default class Renderer {
     constructor(ctx, camera) {
@@ -19,8 +19,8 @@ export default class Renderer {
 
                 const tile = world[tileY][tileX]; // get current tile from world
 
-                const screenX  = tileX * TILE_SIZE - x
-                const screenY  = tileY * TILE_SIZE - y
+                const screenX  = Math.round(tileX * TILE_SIZE - x)
+                const screenY  = Math.round(tileY * TILE_SIZE - y)
 
                 this.drawTile(screenX, screenY, tile)
 
@@ -38,10 +38,12 @@ export default class Renderer {
 
         this.ctx.fillStyle = colors[tile] || "#731071"
 
-        this.ctx.lineWidth = 1;
-        this.ctx.strokeStyle = '#00000047';
+        if(DEV_TOOLS.TILE_BORDERS) {
+            this.ctx.lineWidth = 1;
+            this.ctx.strokeStyle = '#00000047';
+            this.ctx.strokeRect(x, y, TILE_SIZE, TILE_SIZE);
+        }
 
         this.ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE)
-        this.ctx.strokeRect(x, y, TILE_SIZE, TILE_SIZE);
     }
 }
