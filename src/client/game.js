@@ -20,7 +20,9 @@ export default class Game {
         this.events = new Events(this.player) // add all event listeners
         this.events.addAllEvents()
 
-        this.lastTime = 0
+        this.lastTime = 0 // used for delta time calculations
+
+        this.frame = 0 // counts up each frame
 
         this.bg = new Image()
         this.bg.src =  "src/assets/images/background_test.png"
@@ -44,6 +46,8 @@ export default class Game {
         this.drawBackground() // draw test background
         this.renderer.render(this.world) // draw world tiles
         this.player.update(deltaTime) // draw & update player
+
+        this.frame++ // counts up each frame (used for staggerframes etc.)
 
         requestAnimationFrame(this.update)
     }
