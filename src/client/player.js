@@ -30,7 +30,7 @@ export default class Player  {
                 frames: 3
             }
         }
-        this.animationsArr = []
+        this.animations = {}
         this.currentAnimation = "idle"
         this.currentFrame = 0
         this.staggerFrames = 1
@@ -62,9 +62,9 @@ export default class Player  {
     draw() {
         this.ctx.save()
 
+        // calculate values
         const width = this.rendering.spriteWidth * this.rendering.scale
         const height = this.rendering.spriteHeight * this.rendering.scale
-
         const x = Math.round(this.x - this.camera.x)
         const y = Math.round(this.y - this.camera.y)
 
@@ -76,18 +76,24 @@ export default class Player  {
         if(this.rendering.lastDirec === "left") { // check wether the player has to be mirrored
             this.ctx.scale(-1, 1)
         }
+        // get currentFrames position
+        const startX = this.animations[this.currentAnimation].frames[this.currentFrame].x
+        const startY = this.animations[this.currentAnimation].frames[this.currentFrame].y
+        
 
-        this.ctx.drawImage(this.img, 0, 0, this.rendering.spriteWidth, this.rendering.spriteHeight,-width / 2, -height / 2, width, height)
+        this.ctx.drawImage(this.img, startX, startY, this.rendering.spriteWidth, this.rendering.spriteHeight,-width / 2, -height / 2, width, height)
 
         this.ctx.restore()
     }
 
     updateAnimation() {
-        if()
+        if(this.game.frame % this.staggerFrames === 1) {
+            this.currentFrame++
+        }
     }
 
     initAnimations() {
-        const animationStatesArr = Object.values(this.animationStates).sort((a, b) => {return a.row - b.row}) // turn into an array and sort in ascending order with ".row"
+       const animationStatesArr = Object.values(this.animationStates).sort((a, b) => {return a.row - b.row}) // turn into an array and sort in ascending order with ".row"
         
         animationStatesArr.forEach(animation => { // go through each animation
             let framePositions = {} // saves the x/y positions for each frames 
@@ -95,7 +101,7 @@ export default class Player  {
                 framePositions[frame] = {x: frame * this.rendering.spriteWidth, y: animation.row * this.rendering.spriteHeight} // calculates x/y position according to Width/Height and the frame/row
             }
             
-            this.animationsArr.push({name: animation.name, frames: framePositions}) // add animation to the array
+            this.animations[animation.name] = {name: animation.name, frames: framePositions} // add animation
         })
     }
 
