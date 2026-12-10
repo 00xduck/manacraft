@@ -20,19 +20,7 @@ Our plan is to create a pixel-art side-scroller sandbox game with a small story 
 This repository is currently not open for external contributors, but reporting of errors or new ideas are appreciated and creating pull requests
 is not prohibited eventhough a merge is unlikely.
 ### Screenshots
-<div style="margin-left: 200px">
-<img src="/docs/gameplayFootage_5.png" width="500"></div>
-<hr>
-<div>
-<img src="/docs/gameplayFootage_6.png" width="500"></div>
-<hr>
-<div>
-<img src="/docs/gameplayFootage_7.png" width="500">
-</div>
-
-## Credits
-### Assets#
-## Connections
+- WIP
 
 ---
 **Created by [**_LUMA STUDIOS*_**](https://github.com/Schevell/LUMA-Studios)**
