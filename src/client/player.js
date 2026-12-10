@@ -1,8 +1,9 @@
 export default class Player  {
-    constructor(ctx, camera) {
+    constructor(ctx, camera, game) {
         this.x = 100
         this.y = 64
 
+        // movement variables
         this.acceleration = 1
         this.velocity = {
             x: 0,
@@ -10,20 +11,35 @@ export default class Player  {
         }
         this.friction = 0.9
         this.maxSpeed = 2
-
+        // rendering
         this.rendering = {
             spriteWidth: 32,
             spriteHeight: 32,
             scale: 1,
             lastDirec: "right"
         }
-
-        this.camera = camera
-        this.ctx = ctx
-
         this.imgSrc = "./src/assets/images/protagonist.png"
         this.img = new Image()
         this.img.src = this.imgSrc
+
+        // animation variables
+        this.animationStates = {
+            idle: {
+                name: "idle",
+                row: 0,
+                frames: 3
+            }
+        }
+        this.animationsArr = []
+        this.currentAnimation = "idle"
+        this.currentFrame = 0
+        this.staggerFrames = 1
+        
+        this.camera = camera
+        this.ctx = ctx
+        this.game = game
+
+        this.initAnimations()
     }
 
     update = (deltaTime) => {
@@ -37,6 +53,8 @@ export default class Player  {
         // update position
         this.x += this.velocity.x * dt
         this.y += this.velocity.y * dt
+        // procceed animation
+        this.updateAnimation()
 
         this.draw()
     }
@@ -55,13 +73,30 @@ export default class Player  {
             y + height / 2
         )
 
-        if(this.rendering.lastDirec === "left") {
+        if(this.rendering.lastDirec === "left") { // check wether the player has to be mirrored
             this.ctx.scale(-1, 1)
         }
 
         this.ctx.drawImage(this.img, 0, 0, this.rendering.spriteWidth, this.rendering.spriteHeight,-width / 2, -height / 2, width, height)
 
         this.ctx.restore()
+    }
+
+    updateAnimation() {
+        if()
+    }
+
+    initAnimations() {
+        const animationStatesArr = Object.values(this.animationStates).sort((a, b) => {return a.row - b.row}) // turn into an array and sort in ascending order with ".row"
+        
+        animationStatesArr.forEach(animation => { // go through each animation
+            let framePositions = {} // saves the x/y positions for each frames 
+            for(let frame = 0; frame < animation.frames; frame++) {
+                framePositions[frame] = {x: frame * this.rendering.spriteWidth, y: animation.row * this.rendering.spriteHeight} // calculates x/y position according to Width/Height and the frame/row
+            }
+            
+            this.animationsArr.push({name: animation.name, frames: framePositions}) // add animation to the array
+        })
     }
 
     run(direc, deltaTime) {
