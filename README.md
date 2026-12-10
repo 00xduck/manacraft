@@ -3,7 +3,7 @@
 ## About
 Our plan is to create a pixel-art side-scroller sandbox game with a small story and a focus on witchcraft and sorcery.
 ## Project Status
-- only simple architecture, simple world rendering and player movement has been implemented yet.
+Only simple architecture, world rendering and player movement has been implemented yet.
 
 ## Gameplay
 - WIP
