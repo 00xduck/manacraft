@@ -15,7 +15,7 @@ export default class Game {
         this.camera =  new Camera(canvas)
         this.renderer = new Renderer(this.ctx, this.camera)
         
-        this.player = new Player(this.ctx, this.camera)
+        this.player = new Player(this.ctx, this.camera, this)
 
         this.events = new Events(this.player) // add all event listeners
         this.events.addAllEvents()
