@@ -33,7 +33,7 @@ export default class Player  {
         this.animations = {}
         this.currentAnimation = "idle"
         this.currentFrame = 0
-        this.staggerFrames = 1
+        this.staggerFrames = 4
         
         this.camera = camera
         this.ctx = ctx
@@ -87,7 +87,7 @@ export default class Player  {
     }
 
     updateAnimation() {
-        if(this.game.frame % this.staggerFrames === 1) {
+        if(this.game.frame % this.staggerFrames === 0) {
             this.currentFrame++
         }
     }
