@@ -2,6 +2,8 @@ import Camera from "./camera.js"
 import Renderer from "./renderer.js"
 import Player from "./player.js"
 import Events from "./events.js"
+import constants from "../shared/constants.js"
+import helperFunctions from "../shared/helperFunctions.js"
 
 
 export default class Game {
@@ -11,9 +13,11 @@ export default class Game {
 
         this.ctx.imageSmoothingEnabled = false; // dissable blur
 
+        this.constants = constants
         this.world = world
         this.camera =  new Camera(canvas)
         this.renderer = new Renderer(this.ctx, this.camera)
+        this.helperFunctions = new helperFunctions()
         
         this.player = new Player(this.ctx, this.camera, this)
 
@@ -53,6 +57,7 @@ export default class Game {
     }
 
     drawBackground() {
-        this.ctx.drawImage(this.bg, 0, 0)
+        this.ctx.drawImage(this.bg, 0, 0, this.canvas.width, this.canvas.height)
     }
+
 }

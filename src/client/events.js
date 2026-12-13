@@ -14,9 +14,31 @@ export default class events {
     }
 
     checkInput(deltaTime) {
-        if(this.keys["KeyD"]) this.player.run("right", deltaTime)
-        if(this.keys["KeyA"]) this.player.run("left", deltaTime)
-        if(this.keys["KeyW"]) this.player.run("up", deltaTime)
-        if(this.keys["KeyS"]) this.player.run("down", deltaTime)
+        let isMoving = false
+        if(this.keys["KeyD"]) {
+            this.player.run("right", deltaTime)
+            isMoving = true
+        }
+        if(this.keys["KeyA"]) {
+            this.player.run("left", deltaTime)
+            isMoving = true
+        }
+        if(this.keys["KeyW"]) {
+            this.player.run("up", deltaTime)
+            isMoving = true
+        }
+        if(this.keys["KeyS"]) {
+            this.player.run("down", deltaTime)
+            isMoving = true
+        }
+
+        if(this.keys["Space"]) {
+            this.player.jump(deltaTime)
+            isMoving = true
+        }
+
+        if(!isMoving) {
+            this.player.changeAnimation("idle")
+        }
     }
 }

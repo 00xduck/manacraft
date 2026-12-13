@@ -1,6 +1,7 @@
 canvas {
-    width: 320px;
-    height: 180px;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: auto;
+    aspect-ratio: 16 / 9;
     border: black solid 3px;
     image-rendering: pixelated;
     image-rendering: crisp-edges;

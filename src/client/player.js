@@ -1,7 +1,7 @@
 export default class Player  {
     constructor(ctx, camera, game) {
         this.x = 100
-        this.y = 64
+        this.y = 51
 
         // movement variables
         this.acceleration = 1
@@ -10,30 +10,67 @@ export default class Player  {
             y: 0
         }
         this.friction = 0.9
-        this.maxSpeed = 2
+        this.maxSpeed = 4
+
+        this.gravity = 0.5
+        this.maxFallSpeed = 12
+        this.onGround = false
+        this.jumpCooldown = 60
+        this.jumpCooldownTally = 60
         // rendering
         this.rendering = {
             spriteWidth: 32,
             spriteHeight: 32,
-            scale: 1,
+            scale: 3,
             lastDirec: "right"
         }
         this.imgSrc = "./src/assets/images/protagonist.png"
         this.img = new Image()
         this.img.src = this.imgSrc
-
+        // hitbox
+        this.hitbox = {
+            offsetX: 30,
+            offsetY: 20,
+            height: 68,
+            width: 30
+        }
         // animation variables
         this.animationStates = {
             idle: {
                 name: "idle",
                 row: 0,
-                frames: 3
+                frames: 3,
+                stagger: 18
+            },
+            run: {
+                name: "run",
+                row: 1,
+                frames: 4,
+                stagger: 10
+            },
+            jump: {
+                name: "jump",
+                row: 2,
+                frames: 3,
+                stagger: 5
+            },
+            fall: {
+                name: "fall",
+                row: 3,
+                frames: 1,
+                stagger: 18
+            },
+            land: {
+                name: "land",
+                row: 4,
+                frames: 3,
+                stagger: 10
             }
         }
         this.animations = {}
         this.currentAnimation = "idle"
         this.currentFrame = 0
-        this.staggerFrames = 4
+        this.DefaultStaggerFrames = 18
         
         this.camera = camera
         this.ctx = ctx
@@ -44,7 +81,15 @@ export default class Player  {
 
     update = (deltaTime) => {
         const dt = deltaTime * 60
-        // add gravitation etc.
+        // gravity
+        this.velocity.y += this.gravity * dt
+        this.velocity.y = Math.min(this.velocity.y, this.maxFallSpeed) // limit fall speed
+
+        if(this.onGround === false) {
+            this.changeAnimation("fall")
+        }
+        // jump cooldown
+        if(this.jumpCooldownTally > 0) this.jumpCooldownTally = Math.max(0, this.jumpCooldownTally - dt)
 
         // friction
         this.velocity.x *= Math.pow(this.friction, dt)
@@ -53,6 +98,9 @@ export default class Player  {
         // update position
         this.x += this.velocity.x * dt
         this.y += this.velocity.y * dt
+
+        this.checkCollision()
+
         // procceed animation
         this.updateAnimation()
 
@@ -68,6 +116,12 @@ export default class Player  {
         const x = Math.round(this.x - this.camera.x)
         const y = Math.round(this.y - this.camera.y)
 
+        if(this.game.constants.DEV_TOOLS.SHOW_HITBOXES) {
+            const hitbox = this.getHitbox()
+            this.ctx.strokeStyle = '#990c0c';
+            this.ctx.strokeRect(hitbox.x - this.game.camera.x, hitbox.y - this.game.camera.y, hitbox.width, hitbox.height);
+        }
+
         this.ctx.translate(
             x + width / 2,
             y + height / 2
@@ -79,7 +133,6 @@ export default class Player  {
         // get currentFrames position
         const startX = this.animations[this.currentAnimation].frames[this.currentFrame].x
         const startY = this.animations[this.currentAnimation].frames[this.currentFrame].y
-        
 
         this.ctx.drawImage(this.img, startX, startY, this.rendering.spriteWidth, this.rendering.spriteHeight,-width / 2, -height / 2, width, height)
 
@@ -87,9 +140,54 @@ export default class Player  {
     }
 
     updateAnimation() {
-        if(this.game.frame % this.staggerFrames === 0) {
+        if(this.game.frame % this.animationStates[this.currentAnimation].stagger === 0) {
             this.currentFrame++
+            if(this.currentFrame >= this.animationStates[this.currentAnimation].frames) {
+                this.currentFrame = 0
+            }
         }
+    }
+
+    checkCollision() {
+        const hitbox = this.getHitbox()
+        const tileSize = this.game.constants.TILE_SIZE
+        const world = this.game.world
+
+        this.onGround = false
+
+        const startX = Math.floor(hitbox.x / tileSize) // calculates in which column of the world the player is (Start - End)
+        const endX = Math.floor((hitbox.x + hitbox.width - 1) / tileSize)
+
+        const tileY = Math.floor((hitbox.y + hitbox.height) / tileSize) // calculates in which row the player is
+
+        for(let x = startX; x <= endX; x++) {
+            const tile = world[tileY]?.[x] // get tile -- "?": optional chaining to prevent errors if world[tileY] doenst exist
+
+            if(!tile || tile === 0) continue // if there's no tile or the tile is air: move on
+
+            const tileTop = tileY * tileSize // calculates the top of the tile
+
+            if(hitbox.y + hitbox.height > tileTop) {
+
+                this.y = tileTop - this.hitbox.offsetY - this.hitbox.height
+
+                this.velocity.y = 0
+
+                this.onGround = true
+                this.changeAnimation("land")
+            }
+        }
+
+    }
+
+    getHitbox() {
+        const hitbox = {
+            x: this.x + this.hitbox.offsetX,
+            y: this.y + this.hitbox.offsetY,
+            width: this.hitbox.width,
+            height: this.hitbox.height
+        }
+        return hitbox
     }
 
     initAnimations() {
@@ -101,8 +199,20 @@ export default class Player  {
                 framePositions[frame] = {x: frame * this.rendering.spriteWidth, y: animation.row * this.rendering.spriteHeight} // calculates x/y position according to Width/Height and the frame/row
             }
             
-            this.animations[animation.name] = {name: animation.name, frames: framePositions} // add animation
+            this.animations[animation.name] = {name: animation.name, frames: framePositions, stagger: animation.stagger || this.DefaultStaggerFrames} // add animation
         })
+    }
+
+    changeAnimation(animation) {
+        if(animation === this.currentAnimation) return;
+
+        // exceptions for specific animations
+        if(animation === "land" && this.currentAnimation !== "fall") return;
+        if(animation === "fall" && this.currentAnimation === "jump" && this.currentFrame < this.animationStates.jump.frames) return;
+        
+        if(animation === "jump") console.log("an")
+        this.currentFrame = 0
+        this.currentAnimation = animation
     }
 
     run(direc, deltaTime) {
@@ -120,9 +230,23 @@ export default class Player  {
             this.velocity.y += this.acceleration * dt
         }
 
+        this.changeAnimation("run")
+
         // check if max  speed is exceeded and set it to max speed if it is
         // for -x/-y and +x/+y
         this.velocity.x = Math.max(-this.maxSpeed, Math.min(this.maxSpeed, this.velocity.x))
-        this.velocity.y = Math.max(-this.maxSpeed, Math.min(this.maxSpeed, this.velocity.y))
+
+        // prevents jumping and running simultainously: 
+        //this.velocity.y = Math.max(-this.maxSpeed, Math.min(this.maxSpeed, this.velocity.y))
+    }
+
+    jump(deltaTime) {
+        if(this.onGround && this.jumpCooldownTally === 0) {
+            const dt = deltaTime * 60
+            this.velocity.y -= 20 * dt
+            this.jumpCooldownTally = this.jumpCooldown // add cooldown
+            console.log("jump")
+            this.changeAnimation("jump")
+        }
     }
 }
