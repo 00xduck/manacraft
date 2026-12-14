@@ -12,7 +12,7 @@ export default class Player  {
         this.friction = 0.9
         this.maxSpeed = 4
 
-        this.gravity = 0.5
+        this.gravity = 0.9
         this.maxFallSpeed = 12
         this.onGround = false
         this.jumpCooldown = 60
