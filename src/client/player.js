@@ -4,19 +4,19 @@ export default class Player  {
         this.y = 51
 
         // movement variables
-        this.acceleration = 1
+        this.acceleration = 1.25
         this.velocity = {
             x: 0,
             y: 0
         }
         this.friction = 0.9
-        this.maxSpeed = 4
+        this.maxSpeed = 5
 
         this.gravity = 0.9
         this.maxFallSpeed = 12
         this.onGround = false
-        this.jumpCooldown = 60
-        this.jumpCooldownTally = 60
+        this.jumpCooldown = 40
+        this.jumpCooldownTally = 0
         // rendering
         this.rendering = {
             spriteWidth: 32,
@@ -52,7 +52,7 @@ export default class Player  {
                 name: "jump",
                 row: 2,
                 frames: 3,
-                stagger: 5
+                stagger: 12
             },
             fall: {
                 name: "fall",
@@ -64,7 +64,7 @@ export default class Player  {
                 name: "land",
                 row: 4,
                 frames: 3,
-                stagger: 10
+                stagger: 12
             }
         }
         this.animations = {}
