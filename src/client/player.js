@@ -52,7 +52,7 @@ export default class Player  {
                 name: "jump",
                 row: 2,
                 frames: 3,
-                stagger: 12
+                stagger: 50
             },
             fall: {
                 name: "fall",
@@ -64,7 +64,7 @@ export default class Player  {
                 name: "land",
                 row: 4,
                 frames: 3,
-                stagger: 12
+                stagger: 50
             }
         }
         this.animations = {}
@@ -275,7 +275,6 @@ export default class Player  {
         if(animation === "land" && this.currentAnimation !== "fall") return;
         if(animation === "fall" && this.currentAnimation === "jump" && this.currentFrame < this.animationStates.jump.frames) return;
         
-        if(animation === "jump") console.log("an")
         this.currentFrame = 0
         this.currentAnimation = animation
     }
@@ -310,7 +309,6 @@ export default class Player  {
             const dt = deltaTime * 60
             this.velocity.y -= 20 * dt
             this.jumpCooldownTally = this.jumpCooldown // add cooldown
-            console.log("jump")
             this.changeAnimation("jump")
         }
     }
