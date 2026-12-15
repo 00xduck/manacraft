@@ -97,7 +97,10 @@ export default class Player  {
         
         // update position
         this.x += this.velocity.x * dt
+        this.checkXCollision()
+
         this.y += this.velocity.y * dt
+        this.checkYCollision()
 
         this.checkCollision()
 
@@ -178,6 +181,68 @@ export default class Player  {
             }
         }
 
+    }
+
+    checkXCollision() {
+        const hitbox = this.getHitbox();
+        const tileSize = this.game.constants.TILE_SIZE;
+        const world = this.game.world;
+
+        const startX = Math.floor(hitbox.x / tileSize);
+        const endX   = Math.floor((hitbox.x + hitbox.width - 1) / tileSize);
+        const startY = Math.floor(hitbox.y / tileSize);
+        const endY   = Math.floor((hitbox.y + hitbox.height - 1) / tileSize);
+
+        for (let y = startY; y <= endY; y++) {
+            for (let x = startX; x <= endX; x++) {
+                const tile = world[y]?.[x];
+
+                if (!tile || tile === 0) continue;
+
+                const tileLeft   = x * tileSize;
+                const tileRight  = tileLeft + tileSize;
+
+                if (this.velocity.x > 0) {
+                    this.x = tileLeft - this.hitbox.offsetX - this.hitbox.width;
+                    this.velocity.x = 0;
+                } else if (this.velocity.x < 0) {
+                    this.x = tileRight - this.hitbox.offsetX;
+                    this.velocity.x = 0;
+                }
+            }
+        }
+    }
+    checkYCollision() {
+        const hitbox = this.getHitbox();
+        const tileSize = this.game.constants.TILE_SIZE;
+        const world = this.game.world;
+
+        this.onGround = false;
+        const startX = Math.floor(hitbox.x / tileSize);
+        const endX   = Math.floor((hitbox.x + hitbox.width - 1) / tileSize);
+        const startY = Math.floor(hitbox.y / tileSize);
+        const endY   = Math.floor((hitbox.y + hitbox.height - 1) / tileSize);
+
+        for (let y = startY; y <= endY; y++) {
+            for (let x = startX; x <= endX; x++) {
+                const tile = world[y]?.[x];
+                if (!tile || tile === 0) continue;
+
+                const tileTop    = y * tileSize;
+                const tileBottom = tileTop + tileSize;
+
+                if (this.velocity.y > 0) {
+                    this.y = tileTop - this.hitbox.offsetY - this.hitbox.height;
+                    this.velocity.y = 0;
+                    this.onGround = true;
+                    this.changeAnimation("land");
+                }
+                else if (this.velocity.y < 0) {
+                    this.y = tileBottom - this.hitbox.offsetY;
+                    this.velocity.y = 0;
+                }
+            }
+        }
     }
 
     getHitbox() {
