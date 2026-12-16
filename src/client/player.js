@@ -278,6 +278,10 @@ export default class Player  {
         // exceptions for specific animations
         if(animation === "land" && this.currentAnimation !== "fall") return;
         if(animation === "fall" && this.currentAnimation === "jump" && this.currentFrame < this.animationStates.jump.frames) return;
+
+        if(this.game.CONSTANTS.ANIMATION_DEBUG) {
+            ctx.fillText(animation, 20, 50)
+        }
         
         this.currentFrame = 0
         this.currentAnimation = animation
