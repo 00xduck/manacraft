@@ -17,8 +17,8 @@ export default class Player  {
         this.onGround = false
         this.jumpCooldown = 40
         this.jumpCooldownTally = 0
-        this.coyoteTime = 15
-        this.coyoteTimeTally = 60
+        this.coyoteTime = 6
+        this.coyoteTimeTally = this.coyoteTime
         // rendering
         this.rendering = {
             spriteWidth: 32,
