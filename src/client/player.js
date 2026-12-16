@@ -151,10 +151,10 @@ export default class Player  {
             this.ctx.textAlign = "left"
             this.ctx.textBaseline = "top"
             
-            this.ctx.fillText(this.currentAnimation, 20, 50)
-            this.ctx.fillText(this.currentFrame, 20, 75)
-            this.ctx.fillText(this.velocity.x, 20, 100)
-            this.ctx.fillText(this.velocity.y, 20, 125)
+            this.ctx.fillText("Animation: " + this.currentAnimation, 20, 50)
+            this.ctx.fillText("Frame: " + this.currentFrame, 20, 75)
+            this.ctx.fillText("X-Velocity: " + this.velocity.x, 20, 100)
+            this.ctx.fillText("Y-Velocity: " + this.velocity.y, 20, 125)
         }
     }
 
