@@ -127,6 +127,11 @@ export default class Player  {
             this.ctx.strokeStyle = '#990c0c';
             this.ctx.strokeRect(hitbox.x - this.game.camera.x, hitbox.y - this.game.camera.y, hitbox.width, hitbox.height);
         }
+        
+        if(this.game.constants.ANIMATION_DEBUG) {
+            this.ctx.fillText(this.currentAnimation, 20, 50)
+        }
+
 
         this.ctx.translate(
             x + width / 2,
@@ -278,10 +283,6 @@ export default class Player  {
         // exceptions for specific animations
         if(animation === "land" && this.currentAnimation !== "fall") return;
         if(animation === "fall" && this.currentAnimation === "jump" && this.currentFrame < this.animationStates.jump.frames) return;
-
-        if(this.game.constants.ANIMATION_DEBUG) {
-            this.ctx.fillText(animation, 20, 50)
-        }
         
         this.currentFrame = 0
         this.currentAnimation = animation
