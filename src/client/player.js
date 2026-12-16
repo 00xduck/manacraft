@@ -89,9 +89,7 @@ export default class Player  {
 
         if(this.onGround === false) {
             this.changeAnimation("fall")
-            if(this.coyoteTimeTally !== this.coyoteTime) {
-                this.coyoteTimeTally = Math.max(0, this.coyoteTimeTally - dt)
-            }
+            this.coyoteTimeTally = Math.max(0, this.coyoteTimeTally - dt)
         }
         // jump cooldown
         if(this.jumpCooldownTally > 0) this.jumpCooldownTally = Math.max(0, this.jumpCooldownTally - dt)
