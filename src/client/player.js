@@ -88,8 +88,6 @@ export default class Player  {
         this.velocity.y = Math.min(this.velocity.y, this.maxFallSpeed) // limit fall speed
 
         if(this.onGround === false) {
-            this.changeAnimation("fall")
-            
             this.coyoteTimeTally = Math.max(0, this.coyoteTimeTally - dt)
         }
         // jump cooldown
@@ -108,7 +106,7 @@ export default class Player  {
 
         this.checkCollision()
 
-        // procceed animation
+        // procceed animation and set new animation
         this.updateAnimation()
 
         this.draw()
@@ -159,11 +157,31 @@ export default class Player  {
     }
 
     updateAnimation() {
+        if(!this.onGround) {
+            if(this.velocity.y > 0) {
+                this.changeAnimation("jump")
+            }else {
+                this.changeAnimation("fall")
+            }
+        }else {
+            if(this.currentAnimation === "fall" || this.currentAnimation === "jump") {
+                this.changeAnimation("land")
+            }else if(this.currentAnimation === "land") {
+                this.currentAnimation("idle")
+            }else if(Math.abs(this.velocity.x) > 0.5) {
+                this.changeAnimation("run")
+            }else {
+                this.changeAnimation("idle")
+            }
+        }
+
+        
         if(this.game.frame % this.animationStates[this.currentAnimation].stagger === 0) {
             this.currentFrame++
             if(this.currentFrame >= this.animationStates[this.currentAnimation].frames) {
-                if(this.currentAnimation === "jump") this.changeAnimation("fall")
-                if(this.currentAnimation === "land") this.changeAnimation("idle")
+                if(this.currentAnimation === "land") {
+                    this.changeAnimation("idle")
+                }
                 
                 this.currentFrame = 0
             }
@@ -290,10 +308,6 @@ export default class Player  {
 
     changeAnimation(animation) {
         if(animation === this.currentAnimation) return;
-
-        // exceptions for specific animations
-        if(animation === "land" && this.currentAnimation !== "fall") return;
-        if(animation === "fall" && this.currentAnimation === "jump" && this.currentFrame < this.animationStates.jump.frames) return;
         
         this.currentFrame = 0
         this.currentAnimation = animation
