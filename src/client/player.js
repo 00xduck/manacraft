@@ -167,7 +167,7 @@ export default class Player  {
             if(this.currentAnimation === "fall" || this.currentAnimation === "jump") {
                 this.changeAnimation("land")
             }else if(this.currentAnimation === "land") {
-                this.currentAnimation("idle")
+                this.changeAnimation("idle")
             }else if(Math.abs(this.velocity.x) > 0.5) {
                 this.changeAnimation("run")
             }else {
