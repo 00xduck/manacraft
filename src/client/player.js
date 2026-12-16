@@ -319,6 +319,7 @@ export default class Player  {
     }
 
     changeAnimation(animation) {
+        this.debugMessage = animation
         if(animation === this.currentAnimation) return;
         
         this.currentFrame = 0
