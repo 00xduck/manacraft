@@ -177,8 +177,8 @@ export default class Player  {
                 this.debugMessage = "Land Animation"
             }/*else if(this.currentAnimation === "land") {
                 this.changeAnimation("idle")
-                this.debugMessage = "idle Animation"*/
-            }else if(Math.abs(this.velocity.x) > 0.5) {
+                this.debugMessage = "idle Animation"
+            }*/else if(Math.abs(this.velocity.x) > 0.5) {
                 this.changeAnimation("run")
                 this.debugMessage = "Run Animation"
             }else {
