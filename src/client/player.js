@@ -146,7 +146,7 @@ export default class Player  {
         this.ctx.restore()
 
         // debug anzeige
-        if(this.game.constants.DEBUG_VALUES) {
+        if(this.game.constants.DEV_TOOLS.DEBUG_VALUES) {
             this.ctx.font = "16px monospace"
             this.ctx.fillStyle = "lime"
             this.ctx.textAlign = "left"
