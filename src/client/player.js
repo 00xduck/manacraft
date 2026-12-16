@@ -17,6 +17,8 @@ export default class Player  {
         this.onGround = false
         this.jumpCooldown = 40
         this.jumpCooldownTally = 0
+        this.coyoteTime = 60
+        this.coyoteTimeTally = 60
         // rendering
         this.rendering = {
             spriteWidth: 32,
@@ -87,6 +89,9 @@ export default class Player  {
 
         if(this.onGround === false) {
             this.changeAnimation("fall")
+            if(this.coyoteTimeTally !== this.coyoteTime) {
+                this.coyoteTimeTally = Math.max(0, this.coyoteTimeTally - dt)
+            }
         }
         // jump cooldown
         if(this.jumpCooldownTally > 0) this.jumpCooldownTally = Math.max(0, this.jumpCooldownTally - dt)
@@ -177,6 +182,7 @@ export default class Player  {
                 this.velocity.y = 0
 
                 this.onGround = true
+                this.coyoteTimeTally = this.coyoteTime // reset coyote time
                 this.changeAnimation("land")
             }
         }
@@ -306,10 +312,13 @@ export default class Player  {
 
     jump(deltaTime) {
         if(this.onGround && this.jumpCooldownTally === 0) {
-            const dt = deltaTime * 60
-            this.velocity.y -= 20 * dt
-            this.jumpCooldownTally = this.jumpCooldown // add cooldown
-            this.changeAnimation("jump")
+            if(this.coyoteTimeTally > 0) { // check if coyote time hasnt expired yet
+                this.coyoteTimeTally = 0 // reset coyoteTime
+                const dt = deltaTime * 60
+                this.velocity.y -= 20 * dt
+                this.jumpCooldownTally = this.jumpCooldown // add cooldown
+                this.changeAnimation("jump")
+            }
         }
     }
 }
