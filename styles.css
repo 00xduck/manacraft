@@ -5,6 +5,7 @@ canvas {
     border: black solid 3px;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
+    position: absolute;
 }
 
 body {

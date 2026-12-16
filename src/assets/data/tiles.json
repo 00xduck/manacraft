@@ -1,0 +1,34 @@
+{
+    "AIR": {
+        "name": "AIR",
+        "solid": false,
+        "breakable": false,
+        "endurance": 0,
+        "required_strength": 0,
+        "index": 0
+    },
+    "GRASS": {
+        "name": "GRASS",
+        "solid": true,
+        "breakable": true,
+        "endurance": 20,
+        "required_strength": 0,
+        "index": 1
+    },
+    "DIRT": {
+        "name": "DIRT",
+        "solid": true,
+        "breakable": true,
+        "endurance": 20,
+        "required_strength": 0,
+        "index": 2
+    },
+    "STONE": {
+        "name": "STONE",
+        "solid": true,
+        "breakable": true,
+        "endurance": 40,
+        "required_strength": 1,
+        "index": 3
+    }
+}

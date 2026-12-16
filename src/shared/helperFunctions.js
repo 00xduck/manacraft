@@ -7,4 +7,10 @@ export default class helperFunctions {
             a.y + a.height > b.y
         )
     }
+
+     async loadTileData() {
+        const res = await fetch("./src/assets/data/tiles.json")
+
+        return await res.json()
+    }
 }

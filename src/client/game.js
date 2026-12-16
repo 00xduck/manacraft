@@ -7,21 +7,27 @@ import helperFunctions from "../shared/helperFunctions.js"
 
 
 export default class Game {
-    constructor(canvas, world) {
+    constructor(canvas, ui_canvas, world) {
         this.canvas = canvas
+        this.ui_canvas = ui_canvas
         this.ctx = canvas.getContext("2d")
+        this.ctx_ui = ui_canvas.getContext("2d")
 
         this.ctx.imageSmoothingEnabled = false; // dissable blur
+        this.ctx_ui.imageSmoothingEnabled = false; 
 
         this.constants = constants
-        this.world = world
+        this.temp_world = world
+        this.world = []
         this.camera =  new Camera(canvas)
         this.renderer = new Renderer(this.ctx, this.camera)
         this.helperFunctions = new helperFunctions()
+
+        this.tileData = null
         
         this.player = new Player(this.ctx, this.camera, this)
 
-        this.events = new Events(this.player) // add all event listeners
+        this.events = new Events(this.player, this.canvas) // add all event listeners
         this.events.addAllEvents()
 
         this.lastTime = 0 // used for delta time calculations
@@ -30,6 +36,24 @@ export default class Game {
 
         this.bg = new Image()
         this.bg.src =  "src/assets/images/background_test.png"
+    }
+
+    async initGame() {
+        const raw = await this.helperFunctions.loadTileData()
+        this.tileData = raw
+
+        for (const val of Object.values(raw)) { 
+            this.tileData[val.index] = val;
+        }
+        
+        this.temp_world.forEach(row => {
+            let temp_arr = []
+            row.forEach(tile => {
+                let obj = {name: this.tileData[tile].name, endurance: this.tileData[tile].endurance, index: tile}
+                temp_arr.push(obj)
+            })
+            this.world.push(temp_arr)
+        })
     }
 
     update = (timestamp) => {
@@ -42,6 +66,7 @@ export default class Game {
         this.camera.follow(this.player)
 
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height) // clear canvas
+        this.ctx_ui.clearRect(0, 0, this.canvas.width, this.canvas.height) // clear canvas
 
 
         // rendering all objects

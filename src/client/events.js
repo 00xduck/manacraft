@@ -1,6 +1,7 @@
 export default class events {
-    constructor(player) {
+    constructor(player, canvas) {
         this.player = player
+        this.canvas = canvas
         this.keys = {}
     }
 
@@ -10,6 +11,14 @@ export default class events {
         })
         addEventListener("keyup", event => {
             this.keys[event.code] = false
+        })
+
+        addEventListener("click", (e) => {
+            const rect = this.canvas.getBoundingClientRect();
+            const x = Math.floor((e.clientX - rect.left) * (this.canvas.width / rect.width));
+            const y =  Math.floor((e.clientY - rect.top) * (this.canvas.height / rect.height));
+            
+            this.player.breakTile(x, y)
         })
     }
 

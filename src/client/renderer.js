@@ -1,9 +1,12 @@
-import { TILE_SIZE, DEV_TOOLS  } from "../shared/constants.js"
+import { TILE_SIZE, DEV_TOOLS, TILE_SHEET_COLS  } from "../shared/constants.js"
 
 export default class Renderer {
     constructor(ctx, camera) {
         this.ctx = ctx;
         this.camera =  camera;
+
+        this.tiles_spritesheet = new Image()
+        this.tiles_spritesheet.src = "src/assets/images/tiles/tiles_spritesheet.png"
     }
 
     render(world)  {
@@ -29,21 +32,12 @@ export default class Renderer {
     }
 
     drawTile(x,y,tile) {
-        const colors = {
-            0: "#ffffff00",
-            1: "#54a743",
-            2: "#96623c",
-            3: "#777777"
-        }
-
-        this.ctx.fillStyle = colors[tile] || "#731071"
+        this.ctx.drawImage(this.tiles_spritesheet, ((tile.index - 1) % TILE_SHEET_COLS) *  TILE_SIZE, Math.floor((tile.index - 1) / TILE_SHEET_COLS) * TILE_SIZE, TILE_SIZE, TILE_SIZE, x, y, TILE_SIZE, TILE_SIZE)
 
         if(DEV_TOOLS.TILE_BORDERS) {
             this.ctx.lineWidth = 1;
             this.ctx.strokeStyle = '#00000047';
             this.ctx.strokeRect(x, y, TILE_SIZE, TILE_SIZE);
         }
-
-        this.ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE)
     }
 }
