@@ -17,7 +17,7 @@ export default class Player  {
         this.onGround = false
         this.jumpCooldown = 40
         this.jumpCooldownTally = 0
-        this.coyoteTime = 60
+        this.coyoteTime = 15
         this.coyoteTimeTally = 60
         // rendering
         this.rendering = {
