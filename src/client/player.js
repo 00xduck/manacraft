@@ -127,16 +127,6 @@ export default class Player  {
             this.ctx.strokeStyle = '#990c0c';
             this.ctx.strokeRect(hitbox.x - this.game.camera.x, hitbox.y - this.game.camera.y, hitbox.width, hitbox.height);
         }
-        
-        if(this.game.constants.ANIMATION_DEBUG) {
-            this.ctx.font = "16px monospace"
-            this.ctx.fillStyle = "lime"
-            this.ctx.textAlign = "left"
-            this.ctx.textBaseline = "top"
-            
-            this.ctx.fillText(this.currentAnimation, 20, 50)
-            this.ctx.fillText(this.currentFrame, 20, 70
-        }
 
 
         this.ctx.translate(
@@ -154,6 +144,17 @@ export default class Player  {
         this.ctx.drawImage(this.img, startX, startY, this.rendering.spriteWidth, this.rendering.spriteHeight,-width / 2, -height / 2, width, height)
 
         this.ctx.restore()
+
+        // debug anzeige
+        if(this.game.constants.DEBUG_VALUES) {
+            this.ctx.font = "16px monospace"
+            this.ctx.fillStyle = "lime"
+            this.ctx.textAlign = "left"
+            this.ctx.textBaseline = "top"
+            
+            this.ctx.fillText(this.currentAnimation, 20, 50)
+            this.ctx.fillText(this.currentFrame, 20, 70
+        }
     }
 
     updateAnimation() {
