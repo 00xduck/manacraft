@@ -156,8 +156,8 @@ export default class Player  {
             
             this.ctx.fillText("Animation: " + this.currentAnimation, 20, 50)
             this.ctx.fillText("Frame: " + this.currentFrame, 20, 75)
-            this.ctx.fillText("X-Velocity: " + this.velocity.x, 20, 100)
-            this.ctx.fillText("Y-Velocity: " + this.velocity.y, 20, 125)
+            this.ctx.fillText("X-Velocity: " + (Math.round(this.velocity.x * 100) / 100), 20, 100)
+            this.ctx.fillText("Y-Velocity: " + (Math.round(this.velocity.y * 100) / 100), 20, 125)
             this.ctx.fillText("Debug msg: " + this.debugMessage, 20, 150)
         }
     }
