@@ -88,7 +88,8 @@ export default class Player  {
         this.velocity.y = Math.min(this.velocity.y, this.maxFallSpeed) // limit fall speed
 
         if(this.onGround === false) {
-            this.changeAnimation("fall")
+            if(this.currentAnimation !== "jump") this.changeAnimation("fall")
+            
             this.coyoteTimeTally = Math.max(0, this.coyoteTimeTally - dt)
         }
         // jump cooldown
@@ -161,6 +162,9 @@ export default class Player  {
         if(this.game.frame % this.animationStates[this.currentAnimation].stagger === 0) {
             this.currentFrame++
             if(this.currentFrame >= this.animationStates[this.currentAnimation].frames) {
+                if(this.currentAnimation === "jump") this.changeAnimation("fall")
+                if(this.currentAnimation === "land") this.changeAnimation("idle")
+                
                 this.currentFrame = 0
             }
         }
