@@ -166,24 +166,19 @@ export default class Player  {
         if(!this.onGround) {
             if(this.velocity.y > 0) {
                 this.changeAnimation("jump")
-                this.debugMessage = "Jump Animation"
             }else {
                 this.changeAnimation("fall")
-                this.debugMessage = "Fall Animation"
             }
         }else {
             if(this.currentAnimation === "fall" || this.currentAnimation === "jump") {
                 this.changeAnimation("land")
-                this.debugMessage = "Land Animation"
             }/*else if(this.currentAnimation === "land") {
                 this.changeAnimation("idle")
                 this.debugMessage = "idle Animation"
             }*/else if(Math.abs(this.velocity.x) > 0.5) {
                 this.changeAnimation("run")
-                this.debugMessage = "Run Animation"
             }else {
                 this.changeAnimation("idle")
-                this.debugMessage = "Idle End Animation"
             }
         }
 
