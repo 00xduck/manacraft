@@ -8,7 +8,7 @@ export const WORLD_WIDTH = 26; // amount of tiles  along the x-axis
 export let DEV_TOOLS = {
     TILE_BORDERS: false,
     SHOW_HITBOXES: true,
-    ANIMATION_DEBUG: true
+    DEBUG_VALUES: true
 }
 
 export const TILE = {
