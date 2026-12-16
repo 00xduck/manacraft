@@ -129,7 +129,13 @@ export default class Player  {
         }
         
         if(this.game.constants.ANIMATION_DEBUG) {
+            this.ctx.font = "16px monospace"
+            this.ctx.fillStyle = "lime"
+            this.ctx.textAlign = "left"
+            this.ctx.textBaseline = "top"
+            
             this.ctx.fillText(this.currentAnimation, 20, 50)
+            this.ctx.fillText(this.currentFrame, 20, 70
         }
 
 
