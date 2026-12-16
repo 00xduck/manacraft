@@ -54,7 +54,7 @@ export default class Player  {
                 name: "jump",
                 row: 2,
                 frames: 3,
-                stagger: 50
+                stagger: 10
             },
             fall: {
                 name: "fall",
@@ -66,13 +66,16 @@ export default class Player  {
                 name: "land",
                 row: 4,
                 frames: 3,
-                stagger: 50
+                stagger: 10
             }
         }
         this.animations = {}
         this.currentAnimation = "idle"
         this.currentFrame = 0
         this.DefaultStaggerFrames = 18
+
+        // DEBUG
+        this.debugMessage = ""
         
         this.camera = camera
         this.ctx = ctx
@@ -155,6 +158,7 @@ export default class Player  {
             this.ctx.fillText("Frame: " + this.currentFrame, 20, 75)
             this.ctx.fillText("X-Velocity: " + this.velocity.x, 20, 100)
             this.ctx.fillText("Y-Velocity: " + this.velocity.y, 20, 125)
+            this.ctx.fillText("Debug msg: " + this.debugMessage, 20, 150)
         }
     }
 
@@ -162,18 +166,24 @@ export default class Player  {
         if(!this.onGround) {
             if(this.velocity.y > 0) {
                 this.changeAnimation("jump")
+                this.debugMessage = "Jump Animation"
             }else {
                 this.changeAnimation("fall")
+                this.debugMessage = "Fall Animation"
             }
         }else {
             if(this.currentAnimation === "fall" || this.currentAnimation === "jump") {
                 this.changeAnimation("land")
+                this.debugMessage = "Land Animation"
             }else if(this.currentAnimation === "land") {
                 this.changeAnimation("idle")
+                this.debugMessage = "idle Animation"
             }else if(Math.abs(this.velocity.x) > 0.5) {
                 this.changeAnimation("run")
+                this.debugMessage = "Run Animation"
             }else {
                 this.changeAnimation("idle")
+                this.debugMessage = "Idle End Animation"
             }
         }
 
