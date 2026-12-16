@@ -280,7 +280,7 @@ export default class Player  {
         if(animation === "fall" && this.currentAnimation === "jump" && this.currentFrame < this.animationStates.jump.frames) return;
 
         if(this.game.constants.ANIMATION_DEBUG) {
-            ctx.fillText(animation, 20, 50)
+            this.ctx.fillText(animation, 20, 50)
         }
         
         this.currentFrame = 0
