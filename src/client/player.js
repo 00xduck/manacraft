@@ -194,7 +194,7 @@ export default class Player  {
                 if(this.currentAnimation === "land") {
                     this.changeAnimation("idle")
                 }
-                
+                this.debugMessage = "End Animation"
                 this.currentFrame = 0
             }
         }
