@@ -153,6 +153,8 @@ export default class Player  {
             
             this.ctx.fillText(this.currentAnimation, 20, 50)
             this.ctx.fillText(this.currentFrame, 20, 75)
+            this.ctx.fillText(this.velocity.x, 20, 100)
+            this.ctx.fillText(this.velocity.y, 20, 125)
         }
     }
 
@@ -328,8 +330,6 @@ export default class Player  {
             this.velocity.y += this.acceleration * dt
         }
 
-        this.changeAnimation("run")
-
         // check if max  speed is exceeded and set it to max speed if it is
         // for -x/-y and +x/+y
         this.velocity.x = Math.max(-this.maxSpeed, Math.min(this.maxSpeed, this.velocity.x))
@@ -345,7 +345,6 @@ export default class Player  {
                 const dt = deltaTime * 60
                 this.velocity.y -= 20 * dt
                 this.jumpCooldownTally = this.jumpCooldown // add cooldown
-                this.changeAnimation("jump")
         }
     }
 }
