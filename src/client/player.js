@@ -309,14 +309,13 @@ export default class Player  {
     }
 
     jump(deltaTime) {
-        if(this.onGround && this.jumpCooldownTally === 0) {
-            if(this.coyoteTimeTally > 0) { // check if coyote time hasnt expired yet
+        if((this.onGround || this.coyoteTimeTally > 0) /* check if coyote time hasnt expired yet*/ && this.jumpCooldownTally === 0) {
+            
                 this.coyoteTimeTally = 0 // reset coyoteTime
                 const dt = deltaTime * 60
                 this.velocity.y -= 20 * dt
                 this.jumpCooldownTally = this.jumpCooldown // add cooldown
                 this.changeAnimation("jump")
-            }
         }
     }
 }
