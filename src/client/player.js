@@ -153,7 +153,7 @@ export default class Player  {
             this.ctx.textBaseline = "top"
             
             this.ctx.fillText(this.currentAnimation, 20, 50)
-            this.ctx.fillText(this.currentFrame, 20, 70
+            this.ctx.fillText(this.currentFrame, 20, 70)
         }
     }
 
