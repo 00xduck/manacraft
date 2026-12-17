@@ -51,13 +51,13 @@ export default class events {
             isMoving = true
         }
 
-        if(this.keys["1"]) {
+        if(this.keys["Digit1"]) {
             this.game.player.currentBlock = "GRASS"
         }
-        if(this.keys["2"]) {
+        if(this.keys["Digit2"]) {
             this.game.player.currentBlock = "DIR"
         }
-        if(this.keys["3"]) {
+        if(this.keys["Digit3"]) {
             this.game.player.currentBlock = "STONE"
         }
         
