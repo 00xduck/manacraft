@@ -257,8 +257,8 @@ export default class Player  {
     }
 
     breakTile(x, y) {
-        const row = Math.round(y / this.game.constants.TILE_SIZE)
-        const column = Math.round(x / this.game.constants.TILE_SIZE)
+        const row = Math.floor(y / this.game.constants.TILE_SIZE)
+        const column = Math.floor(x / this.game.constants.TILE_SIZE)
 
         this.debugMessage = `X: ${x} Y: ${y}; TileX: ${column}----TileY: ${row}`
         
