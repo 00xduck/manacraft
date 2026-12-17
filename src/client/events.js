@@ -14,7 +14,7 @@ export default class events {
         })
 
         addEventListener("click", (e) => {
-    
+            this.game.player.debugMessage = e.button
             if(e.button === 0) {
                 const rect = this.canvas.getBoundingClientRect();
                 const x = Math.floor((e.clientX - rect.left) * (this.canvas.width / rect.width) + this.game.camera.x);
