@@ -13,7 +13,7 @@ export default class events {
             this.keys[event.code] = false
         })
 
-        addEventListener("click", (e) => {
+        addEventListener("onclick", (e) => {
             if(e.button === 0) {
                 const rect = this.canvas.getBoundingClientRect();
                 const x = Math.floor((e.clientX - rect.left) * (this.canvas.width / rect.width) + this.game.camera.x);
