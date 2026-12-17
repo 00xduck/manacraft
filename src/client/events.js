@@ -1,7 +1,7 @@
 export default class events {
-    constructor(player, canvas) {
-        this.player = player
-        this.canvas = canvas
+    constructor(game) {
+        this.game = game
+        this.canvas = this.game.canvas
         this.keys = {}
     }
 
@@ -15,29 +15,29 @@ export default class events {
 
         addEventListener("click", (e) => {
             const rect = this.canvas.getBoundingClientRect();
-            const x = Math.floor((e.clientX - rect.left) * (this.canvas.width / rect.width));
-            const y =  Math.floor((e.clientY - rect.top) * (this.canvas.height / rect.height));
+            const x = Math.floor((e.clientX - rect.left) * (this.canvas.width / rect.width) + this.game.camera.x);
+            const y =  Math.floor((e.clientY - rect.top) * (this.canvas.height / rect.height) + this.game.camera.y);
             
-            this.player.breakTile(x, y)
+            this.game.player.breakTile(x, y)
         })
     }
 
     checkInput(deltaTime) {
         let isMoving = false
         if(this.keys["KeyD"]) {
-            this.player.run("right", deltaTime)
+            this.game.player.run("right", deltaTime)
             isMoving = true
         }
         if(this.keys["KeyA"]) {
-            this.player.run("left", deltaTime)
+            this.game.player.run("left", deltaTime)
             isMoving = true
         }
         if(this.keys["KeyW"]) {
-            this.player.run("up", deltaTime)
+            this.game.player.run("up", deltaTime)
             isMoving = true
         }
         if(this.keys["KeyS"]) {
-            this.player.run("down", deltaTime)
+            this.game.player.run("down", deltaTime)
             isMoving = true
         }
 
