@@ -15,6 +15,6 @@ export default class helperFunctions {
     }
 
     convertToWorldTile(tileName, tileData) {
-        return {name: tileData[tileName], endurance: tileData[tileName], index: tileData[tileName]}
+        return {name: tileData[tileName].name, endurance: tileData[tileName].endurance, index: tileData[tileName].index}
     }
 }
