@@ -14,7 +14,6 @@ export default class events {
         })
 
         addEventListener("pointerdown", (e) => {
-            this.game.player.debugMessage = e.button
             if(e.button === 0) {
                 this.game.player.debugMessage = e.button
                 const rect = this.canvas.getBoundingClientRect();
@@ -51,6 +50,17 @@ export default class events {
             this.game.player.run("down", deltaTime)
             isMoving = true
         }
+
+        if(this.keys["1"]) {
+            this.game.player.currentBlock = "GRASS"
+        }
+        if(this.keys["2"]) {
+            this.game.player.currentBlock = "DIR"
+        }
+        if(this.keys["3"]) {
+            this.game.player.currentBlock = "STONE"
+        }
+        
 
         if(this.keys["Space"]) {
             this.game.player.jump(deltaTime)
