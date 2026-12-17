@@ -55,7 +55,7 @@ export default class events {
             this.game.player.currentBlock = "GRASS"
         }
         if(this.keys["Digit2"]) {
-            this.game.player.currentBlock = "DIR"
+            this.game.player.currentBlock = "DIRT"
         }
         if(this.keys["Digit3"]) {
             this.game.player.currentBlock = "STONE"
