@@ -13,7 +13,7 @@ export default class events {
             this.keys[event.code] = false
         })
 
-        addEventListener("click", (e) => {
+        addEventListener("pointerdown", (e) => {
             this.game.player.debugMessage = e.button
             if(e.button === 0) {
                 this.game.player.debugMessage = e.button
