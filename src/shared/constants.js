@@ -8,8 +8,8 @@ export const WORLD_HEIGHT = 25; // amount of tiles  along the y-axis
 export const WORLD_WIDTH = 87; // amount of tiles  along the x-axis
 
 export let DEV_TOOLS = {
-    TILE_BORDERS: true,
-    SHOW_HITBOXES: true,
+    TILE_BORDERS: false,
+    SHOW_HITBOXES: false,
     DEBUG_VALUES: true
 }
 
