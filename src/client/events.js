@@ -14,7 +14,7 @@ export default class events {
         })
 
         addEventListener("click", (e) => {
-            
+            this.game.player.debugMessage = e.button
             if(e.button === 0) {
                 this.game.player.debugMessage = e.button
                 const rect = this.canvas.getBoundingClientRect();
