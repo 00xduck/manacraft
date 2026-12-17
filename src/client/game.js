@@ -27,7 +27,7 @@ export default class Game {
         
         this.player = new Player(this.ctx, this.camera, this)
 
-        this.events = new Events(this.player, this.canvas) // add all event listeners
+        this.events = new Events(this) // add all event listeners
         this.events.addAllEvents()
 
         this.lastTime = 0 // used for delta time calculations
