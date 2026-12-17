@@ -13,7 +13,6 @@ export default class Renderer {
         const { x, y, width, height } = this.camera; // get position and dimensions from  camera
         const startX = Math.max(0, Math.floor(x / TILE_SIZE)); // calculate start  positions for rendering
         const startY = Math.max(0, Math.floor(y / TILE_SIZE));
-
         const endX = Math.min(world[0].length, Math.ceil((x + width) / TILE_SIZE)) // calculate end  positions for rendering
         const endY = Math.min(world.length, Math.ceil((y + height) / TILE_SIZE))
 

@@ -2,12 +2,13 @@ import Camera from "./camera.js"
 import Renderer from "./renderer.js"
 import Player from "./player.js"
 import Events from "./events.js"
+import Network from "./network.js"
 import constants from "../shared/constants.js"
 import helperFunctions from "../shared/helperFunctions.js"
 
 
 export default class Game {
-    constructor(canvas, ui_canvas, world) {
+    constructor(canvas, ui_canvas) {
         this.canvas = canvas
         this.ui_canvas = ui_canvas
         this.ctx = canvas.getContext("2d")
@@ -17,11 +18,11 @@ export default class Game {
         this.ctx_ui.imageSmoothingEnabled = false; 
 
         this.constants = constants
-        this.temp_world = world
-        this.world = []
+        this.world = null
         this.camera =  new Camera(canvas)
         this.renderer = new Renderer(this.ctx, this.camera)
         this.helperFunctions = new helperFunctions()
+        this.network = new Network(this.constants.PORT, this)
 
         this.tileData = null
         
@@ -31,6 +32,7 @@ export default class Game {
         this.events.addAllEvents()
 
         this.lastTime = 0 // used for delta time calculations
+        this.FPS = 0
 
         this.frame = 0 // counts up each frame
 
@@ -39,50 +41,39 @@ export default class Game {
     }
 
     async initGame() {
-        const raw = await this.helperFunctions.loadTileData()
-        this.tileData = raw
-
-        for (const val of Object.values(raw)) { 
-            this.tileData[val.index] = val;
-        }
-        
-        this.temp_world.forEach(row => {
-            let temp_arr = []
-            row.forEach(tile => {
-                let obj = {name: this.tileData[tile].name, endurance: this.tileData[tile].endurance, index: tile}
-                temp_arr.push(obj)
-            })
-            this.world.push(temp_arr)
-        })
+        // connect to server
+        this.network.connect()
     }
 
     update = (timestamp) => {
-        const deltaTime = this.lastTime ? (timestamp - this.lastTime) / 1000 : 0
+        if(this.world) { // make sure world has loaded
+            const deltaTime = this.lastTime ? (timestamp - this.lastTime) / 1000 : 0
 
-        this.lastTime = timestamp
+            this.lastTime = timestamp
 
-        this.events.checkInput(deltaTime) // check if any input occured
+            this.FPS = 1 / deltaTime
 
-        this.camera.follow(this.player)
+            this.events.checkInput(deltaTime) // check if any input occured
 
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height) // clear canvas
-        this.ctx_ui.clearRect(0, 0, this.canvas.width, this.canvas.height) // clear canvas
+            this.camera.follow(this.player)
+
+            this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height) // clear canvas
+            this.ctx_ui.clearRect(0, 0, this.ui_canvas.width, this.ui_canvas.height) // clear canvas
 
 
-        // rendering all objects
-        this.ctx.imageSmoothingEnabled = false
+            // rendering all objects
+            this.ctx.imageSmoothingEnabled = false
 
-        this.drawBackground() // draw test background
-        this.renderer.render(this.world) // draw world tiles
-        this.player.update(deltaTime) // draw & update player
+            this.drawBackground() // draw test background
+            this.renderer.render(this.world) // draw world tiles
+            this.player.update(deltaTime) // draw & update player
 
-        this.frame++ // counts up each frame (used for staggerframes etc.)
-
+            this.frame++ // counts up each frame (used for staggerframes etc.)
+        }
         requestAnimationFrame(this.update)
     }
 
     drawBackground() {
         this.ctx.drawImage(this.bg, 0, 0, this.canvas.width, this.canvas.height)
     }
-
 }

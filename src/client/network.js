@@ -1,0 +1,74 @@
+export default class Network {
+    constructor(PORT, game) {
+        this.url = "ws://localhost:" + PORT
+        this.port = PORT
+
+        this.game = game
+        this.playerID = null
+
+        this.ticks = 0
+        this.lastTickTime = Date.now()
+        this.tps = 0
+
+        this.ws = null
+    }
+
+    connect() {
+        this.ws = new WebSocket(this.url)
+
+        this.ws.addEventListener("open", () => {
+            console.log("Connected with server!")
+        })
+
+        this.ws.addEventListener("message", (event) => {
+            const msg = JSON.parse(event.data)
+
+            if(msg.type === "welcome") {
+                this.playerID = msg.playerID
+                this.game.world = msg.world
+            }else if(msg.type === "state") {
+                this.ticks++
+                // calculate tick per second
+                const now = Date.now()
+                const delta = now - this.lastTickTime
+                if(delta >= 1000) {
+                    this.tps = this.ticks / (delta / 1000)
+
+                    this.ticks = 0
+                    this.lastTickTime = now
+                }
+
+                msg.players.forEach(player => {
+                    if(player.id === this.playerID) {
+                        this.game.player.velocity.x = player.velocity.x
+                        this.game.player.velocity.y = player.velocity.y
+                        this.game.player.x = player.x
+                        this.game.player.y = player.y
+                        this.game.player.onGround = player.onGround
+                    }
+                })
+
+            }
+        })
+
+        this.ws.addEventListener("close", () => {
+            console.log("Connection lost!")
+        })
+        this.ws.addEventListener("error", (err) => {
+            console.error("WebSocket Error: " + err)
+        })
+    }
+
+    sendInput(input) {
+        if(this.ws.readyState !== WebSocket.OPEN) return;
+
+        this.ws.send(
+            JSON.stringify({
+                type: "input",
+                left: input.left,
+                right: input.right,
+                jump: input.jump
+            })
+        )
+    }
+}

@@ -7,9 +7,11 @@ export const CHUNK_SIZE =  32;  // amount of tiles in one chunk
 export const WORLD_HEIGHT = 25; // amount of tiles  along the y-axis
 export const WORLD_WIDTH = 87; // amount of tiles  along the x-axis
 
+export const PORT = 3000
+
 export let DEV_TOOLS = {
-    TILE_BORDERS: false,
-    SHOW_HITBOXES: false,
+    TILE_BORDERS: true,
+    SHOW_HITBOXES: true,
     DEBUG_VALUES: true
 }
 
@@ -62,7 +64,8 @@ const CONSTANTS = {
     WORLD_HEIGH: WORLD_HEIGHT,
     DEV_TOOLS: DEV_TOOLS,
     TILE: TILE,
-    test_world: test_world
+    test_world: test_world,
+    PORT: PORT
 }
 
 export default CONSTANTS

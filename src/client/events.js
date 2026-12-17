@@ -6,6 +6,8 @@ export default class events {
     }
 
     addAllEvents() {
+        document.addEventListener("contextmenu", (e) => e.preventDefault());
+
         addEventListener("keydown", event => {
             this.keys[event.code] = true
         })
@@ -15,14 +17,13 @@ export default class events {
 
         addEventListener("pointerdown", (e) => {
             if(e.button === 0) {
-                this.game.player.debugMessage = e.button
                 const rect = this.canvas.getBoundingClientRect();
                 const x = Math.floor((e.clientX - rect.left) * (this.canvas.width / rect.width) + this.game.camera.x);
                 const y =  Math.floor((e.clientY - rect.top) * (this.canvas.height / rect.height) + this.game.camera.y);
                 
                 this.game.player.breakTile(x, y)
             }else if(e.button === 2) {
-                this.game.player.debugMessage = e.button
+                e.preventDefault()
                 const rect = this.canvas.getBoundingClientRect();
                 const x = Math.floor((e.clientX - rect.left) * (this.canvas.width / rect.width) + this.game.camera.x);
                 const y =  Math.floor((e.clientY - rect.top) * (this.canvas.height / rect.height) + this.game.camera.y);
@@ -33,22 +34,11 @@ export default class events {
     }
 
     checkInput(deltaTime) {
-        let isMoving = false
         if(this.keys["KeyD"]) {
-            this.game.player.run("right", deltaTime)
-            isMoving = true
+            this.game.player.createInput("right")
         }
         if(this.keys["KeyA"]) {
-            this.game.player.run("left", deltaTime)
-            isMoving = true
-        }
-        if(this.keys["KeyW"]) {
-            this.game.player.run("up", deltaTime)
-            isMoving = true
-        }
-        if(this.keys["KeyS"]) {
-            this.game.player.run("down", deltaTime)
-            isMoving = true
+            this.game.player.createInput("left")
         }
 
         if(this.keys["Digit1"]) {
@@ -63,12 +53,7 @@ export default class events {
         
 
         if(this.keys["Space"]) {
-            this.game.player.jump(deltaTime)
-            isMoving = true
-        }
-
-        if(!isMoving) {
-            this.game.player.changeAnimation("idle")
+            this.game.player.createInput("jump")
         }
     }
 }
