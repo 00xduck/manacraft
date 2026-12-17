@@ -76,6 +76,8 @@ export default class Player  {
 
         // DEBUG
         this.debugMessage = ""
+
+        this.currentBlock = "GRASS"
         
         this.camera = camera
         this.ctx = ctx
@@ -262,6 +264,15 @@ export default class Player  {
         
         this.game.world[row][column] = {name: "AIR", endurance: 20, index: 0}
         
+    }
+
+    placeTile(x, y) {
+        const row = Math.floor(y / this.game.constants.TILE_SIZE)
+        const column = Math.floor(x / this.game.constants.TILE_SIZE)
+
+        if(this.game.world[row][column].name === "AIR") {
+            this.game.world[row][column] = this.game.helperFunctions.convertToWorldTile(this.currentBlock)
+        }
     }
 
     checkCollision() {
