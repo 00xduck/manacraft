@@ -259,8 +259,6 @@ export default class Player  {
     breakTile(x, y) {
         const row = Math.floor(y / this.game.constants.TILE_SIZE)
         const column = Math.floor(x / this.game.constants.TILE_SIZE)
-
-        this.debugMessage = `X: ${x} Y: ${y}; TileX: ${column}----TileY: ${row}`
         
         this.game.world[row][column] = {name: "AIR", endurance: 20, index: 0}
         
