@@ -47,7 +47,7 @@ export default class events {
         }
 
         if(!isMoving) {
-            this.player.changeAnimation("idle")
+            this.game.player.changeAnimation("idle")
         }
     }
 }
