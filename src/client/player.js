@@ -260,9 +260,8 @@ export default class Player  {
         const row = Math.round(y / this.game.constants.TILE_SIZE)
         const column = Math.round(x / this.game.constants.TILE_SIZE)
 
-        console.log(this.game.world[row][column])
-        console.log(row)
-        console.log(column)
+        this.debugMessage = `X: ${x} Y: ${y}; TileX: ${column} TileY: ${row}`
+        
         this.game.world[row][column] = {name: "AIR", endurance: 20, index: 0}
         
     }
