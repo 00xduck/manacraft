@@ -13,4 +13,8 @@ export default class helperFunctions {
 
         return await res.json()
     }
+
+    convertToWorldTile(tileName, tileData) {
+        return {name: tileData[tileName], endurance: tileData[tileName], index: tileData[tileName]}
+    }
 }
