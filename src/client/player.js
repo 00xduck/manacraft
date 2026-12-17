@@ -262,7 +262,7 @@ export default class Player  {
         const row = Math.floor(y / this.game.constants.TILE_SIZE)
         const column = Math.floor(x / this.game.constants.TILE_SIZE)
         
-        this.game.world[row][column] = {name: "AIR", endurance: 20, index: 0}
+        this.game.world[row][column] = this.game.helperFunctions.convertToWorldTile("AIR")
         
     }
 
