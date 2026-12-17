@@ -14,14 +14,16 @@ export default class events {
         })
 
         addEventListener("click", (e) => {
-            this.game.player.debugMessage = e.button
+            
             if(e.button === 0) {
+                this.game.player.debugMessage = e.button
                 const rect = this.canvas.getBoundingClientRect();
                 const x = Math.floor((e.clientX - rect.left) * (this.canvas.width / rect.width) + this.game.camera.x);
                 const y =  Math.floor((e.clientY - rect.top) * (this.canvas.height / rect.height) + this.game.camera.y);
                 
                 this.game.player.breakTile(x, y)
             }else if(e.button === 2) {
+                this.game.player.debugMessage = e.button
                 const rect = this.canvas.getBoundingClientRect();
                 const x = Math.floor((e.clientX - rect.left) * (this.canvas.width / rect.width) + this.game.camera.x);
                 const y =  Math.floor((e.clientY - rect.top) * (this.canvas.height / rect.height) + this.game.camera.y);
