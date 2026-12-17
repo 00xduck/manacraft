@@ -42,7 +42,7 @@ export default class events {
         }
 
         if(this.keys["Space"]) {
-            this.player.jump(deltaTime)
+            this.game.player.jump(deltaTime)
             isMoving = true
         }
 
