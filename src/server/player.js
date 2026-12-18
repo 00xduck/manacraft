@@ -121,7 +121,7 @@ export default class Player {
         const row = Math.floor(y / this.game.constants.TILE_SIZE)
         const column = Math.floor(x / this.game.constants.TILE_SIZE)
 
-        if(this.game.tileWorld[row][column].name === "AIR") {
+        if(this.game.worldManager.tileWorld[row][column].name === "AIR") {
             this.game.worldManager.editWorld(row, column, this.currentTile)
         }
     }
