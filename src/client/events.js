@@ -21,39 +21,34 @@ export default class events {
                 const x = Math.floor((e.clientX - rect.left) * (this.canvas.width / rect.width) + this.game.camera.x);
                 const y =  Math.floor((e.clientY - rect.top) * (this.canvas.height / rect.height) + this.game.camera.y);
                 
-                this.game.player.breakTile(x, y)
+                this.game.player.input.click = {input: true, x: x, y: y, button: "left"}
+                this.game.player.newInput = true
             }else if(e.button === 2) {
                 e.preventDefault()
                 const rect = this.canvas.getBoundingClientRect();
                 const x = Math.floor((e.clientX - rect.left) * (this.canvas.width / rect.width) + this.game.camera.x);
                 const y =  Math.floor((e.clientY - rect.top) * (this.canvas.height / rect.height) + this.game.camera.y);
 
-                this.game.player.placeTile(x, y)
+                this.game.player.input.click = {input: true, x: x, y: y, button: "right"}
+                this.game.player.newInput = true
             }
         })
     }
 
     checkInput(deltaTime) {
         if(this.keys["KeyD"]) {
-            this.game.player.createInput("right")
+            this.game.player.input.right = true
+                this.game.player.newInput = true
         }
         if(this.keys["KeyA"]) {
-            this.game.player.createInput("left")
-        }
-
-        if(this.keys["Digit1"]) {
-            this.game.player.currentBlock = "GRASS"
-        }
-        if(this.keys["Digit2"]) {
-            this.game.player.currentBlock = "DIRT"
-        }
-        if(this.keys["Digit3"]) {
-            this.game.player.currentBlock = "STONE"
+            this.game.player.input.left = true
+                this.game.player.newInput = true
         }
         
 
         if(this.keys["Space"]) {
-            this.game.player.createInput("jump")
+            this.game.player.input.jump = true
+                this.game.player.newInput = true
         }
     }
 }

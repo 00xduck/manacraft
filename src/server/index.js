@@ -5,7 +5,6 @@ import constants from "../shared/constants.js"
 
 const PORT = constants.PORT;
 const TICK_MS = 50; // how many ms between ticks
-const dt = TICK_MS / 1000
 
 const wss = new WebSocketServer({port: PORT})
 
@@ -26,7 +25,7 @@ wss.on("connection", (ws) => { // when client connects
             type: "welcome",
             playerID: uuid,
             tick: game.tick,
-            players: [player],
+            players: [{velocity: player.velocity, x: player.x, y: player.y, onGround: player.onGround}],
             world: game.worldManager.tileWorld
         })
     )
@@ -36,9 +35,10 @@ wss.on("connection", (ws) => { // when client connects
 
         if(msg.type === "input") {
             player.input = {
-                left: msg.left,
-                right: msg.right,
-                jump: msg.jump
+                left: {input: msg.left},
+                right: {input: msg.right},
+                jump: {input: msg.jump},
+                click: msg.click
             }
         }
     })
@@ -61,7 +61,8 @@ setInterval(() => {
     // send states to all clients
     const state =  {
         type: "state",
-        tick: "state.tick",
+        tick: game.tick,
+        worldChanges: game.worldManager.lastChanges, // send all world changes by players
         players: [...game.players.values()]/* create an array of each player */.map((player) => ({ // create an object for each element of the array
             id: player.uuid,
             x: player.x,
@@ -70,6 +71,7 @@ setInterval(() => {
             onGround: player.onGround
         }))
     }
+    game.worldManager.lastChanges = [] // reset world changes
 
     const message = JSON.stringify(state)
 

@@ -37,7 +37,7 @@ export default class Network {
                     this.ticks = 0
                     this.lastTickTime = now
                 }
-
+                // apply player changes
                 msg.players.forEach(player => {
                     if(player.id === this.playerID) {
                         this.game.player.velocity.x = player.velocity.x
@@ -48,6 +48,12 @@ export default class Network {
                     }
                 })
 
+                if(msg.worldChanges.length > 0) {
+                    console.log(msg.worldChanges)
+                    msg.worldChanges.forEach(change => {
+                        this.game.world[change.row][change.column] = change.tile
+                    })
+                }
             }
         })
 
@@ -67,7 +73,8 @@ export default class Network {
                 type: "input",
                 left: input.left,
                 right: input.right,
-                jump: input.jump
+                jump: input.jump,
+                click: input.click
             })
         )
     }

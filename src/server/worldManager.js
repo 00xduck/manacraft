@@ -2,9 +2,12 @@ import helperFunctions from "../shared/helperFunctions.js"
 import { readFile } from "node:fs/promises";
 
 export default class WorldManager {
-    constructor(world) {
+    constructor(world, game) {
         this.world = world
+        this.game = game
         this.tileWorld = []
+
+        this.lastChanges = []
 
         this.helperFunctions = new helperFunctions()
     }
@@ -31,5 +34,17 @@ export default class WorldManager {
             })
             this.tileWorld.push(temp_arr)
         })
+    }
+
+    editWorld(row, column, tile) {
+        const world_tile = this.game.helperFunctions.convertToWorldTile(tile, this.game.tileData)
+        this.tileWorld[row][column] = world_tile
+        this.world[row][column] = this.game.tileData[tile]
+
+        this.worldChanged({row: row, column: column, tile: world_tile})
+    }
+
+    worldChanged(change) {
+        this.lastChanges.push(change)
     }
 }

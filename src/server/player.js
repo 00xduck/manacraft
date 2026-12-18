@@ -6,6 +6,9 @@ export default class Player {
         this.x = 100
         this.y = 51
 
+
+        this.currentTile = "DIRT"
+
         // movement variables
         this.acceleration = 45
         this.friction = 0.05
@@ -16,7 +19,7 @@ export default class Player {
         this.jumpStrength = -100
         this.maxFallSpeed = 500
         this.onGround = false
-        this.jumpCooldown = 30
+        this.jumpCooldown = 0.2 // 200 ms
         this.jumpCooldownTally = 0
         this.coyoteTime = 6
         this.coyoteTimeTally = this.coyoteTime
@@ -25,7 +28,12 @@ export default class Player {
             y: 0
         }
         this.onGround = false
-        this.input = {left: false, right: false, jump: false}
+        this.input = {
+            left: {input: false},
+            right: {input: false},
+            jump: {input: false},
+            click: {input: false, x: 0, y: 0, click: null}
+        }
 
         // hitbox
         this.hitbox = {
@@ -37,15 +45,26 @@ export default class Player {
     }
 
     simulate() {
-        if(this.input.left) {
+        if(this.input.left.input) {
             this.run("left")
-        }else if(this.input.right) {
+        }else if(this.input.right.input) {
             this.run("right")
-        }else if(this.input.jump) {
-            console.log("jump")
+        }
+        
+        if(this.input.jump.input) {
             this.jump()
         }
+        if(this.input.click?.input) {
+            if(this.input.click?.button === "left") this.breakTile(this.input.click.x, this.input.click.y)
+            else if(this.input.click?.button === "right") this.placeTile(this.input.click.x, this.input.click.y)        
+        }
 
+        this.input = {
+            left: {input: false},
+            right: {input: false},
+            jump: {input: false},
+            click: {input: false, x: 0, y: 0, click: null}
+        }
         // gravity
         this.velocity.y += this.gravity * this.game.dt
         this.velocity.y = Math.min(this.velocity.y, this.maxFallSpeed) // limit fall speed
@@ -54,7 +73,7 @@ export default class Player {
             this.coyoteTimeTally = Math.max(0, this.coyoteTimeTally - this.game.dt)
         }
         // jump cooldown
-        if(this.jumpCooldownTally > 0) this.jumpCooldownTally = Math.max(0, this.jumpCooldownTally - this.game.dt)
+        if(this.jumpCooldownTally > 0) this.jumpCooldownTally = Math.max(0, this.jumpCooldownTally - 1)
 
         // friction
         this.velocity.x *= Math.pow(this.friction, this.game.dt)
@@ -88,6 +107,22 @@ export default class Player {
             this.coyoteTimeTally = 0 // reset coyoteTime
             this.velocity.y = this.jumpStrength
             this.jumpCooldownTally = this.jumpCooldown // add cooldown
+        }
+    }
+
+    breakTile(x, y) {
+        const row = Math.floor(y / this.game.constants.TILE_SIZE)
+        const column = Math.floor(x / this.game.constants.TILE_SIZE)
+
+        this.game.worldManager.editWorld(row, column, "AIR")
+    }
+
+    placeTile(x, y) {
+        const row = Math.floor(y / this.game.constants.TILE_SIZE)
+        const column = Math.floor(x / this.game.constants.TILE_SIZE)
+
+        if(this.game.tileWorld[row][column].name === "AIR") {
+            this.game.worldManager.editWorld(row, column, this.currentTile)
         }
     }
 

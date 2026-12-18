@@ -3,8 +3,8 @@ export default class Player  {
         this.x = 100
         this.y = 51
 
-        this.input = {right: false, left: false, jump: false}
-
+        this.input = {left: false, right: false, jump: false, click: {input: false, x: 0, y: 0, button: null}}
+        this.newInput = false
 
         this.velocity = {
             x: 0,
@@ -78,8 +78,10 @@ export default class Player  {
         const dt = deltaTime * 60
 
         // handle input
-        this.game.network.sendInput(this.input) // send input
-        this.input = {right: false, left: false, jump: false}// reset input
+        if(this.newInput) this.game.network.sendInput(this.input) // send input
+        this.newInput = false
+
+        this.input = {left: false, right: false, jump: false, click: {input: false, x: 0, y: 0, button: null}} // reset input
 
         // procceed animation and set new animation
         this.updateAnimation()
@@ -196,27 +198,5 @@ export default class Player  {
             height: this.hitbox.height
         }
         return hitbox
-    }
-
-    createInput(input) {
-        this.input[input] = true
-        console.log(this.input )
-    }
-
-    breakTile(x, y) {
-        const row = Math.floor(y / this.game.constants.TILE_SIZE)
-        const column = Math.floor(x / this.game.constants.TILE_SIZE)
-        this.debugMessage = this.game.helperFunctions.convertToWorldTile("AIR", this.game.tileData).name
-        //this.game.world[row][column] = this.game.helperFunctions.convertToWorldTile("AIR", this.game.tileData)
-        
-    }
-
-    placeTile(x, y) {
-        const row = Math.floor(y / this.game.constants.TILE_SIZE)
-        const column = Math.floor(x / this.game.constants.TILE_SIZE)
-
-        //if(this.game.world[row][column].name === "AIR") {
-        //    this.game.world[row][column] = this.game.helperFunctions.convertToWorldTile(this.currentBlock, this.game.tileData)
-        //}d
     }
 }

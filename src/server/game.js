@@ -1,5 +1,6 @@
 import WorldManager from "./worldManager.js"
 import constants from "../shared/constants.js"
+import helperFunctions from "../shared/helperFunctions.js"
 import { readFile } from "node:fs/promises";
 
 export default class Game {
@@ -12,8 +13,10 @@ export default class Game {
         this.tick = 0
         this.players = new Map()
 
+    
         this.tileData = null
-        this.worldManager = new WorldManager(this.constants.test_world);
+        this.worldManager = new WorldManager(this.constants.test_world, this);
+        this.helperFunctions = new helperFunctions()
 
         this.initGame()
         this.worldManager.initWorld()
@@ -33,6 +36,8 @@ export default class Game {
             this.tileData[val.index] = val;
         }
     }
+
+
 
     addPlayer(player, ws) {
         this.players.set(ws, player)
