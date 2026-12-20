@@ -47,52 +47,140 @@
         "required_strength": 1,
         "index": 5
     },
-    "TREE_1": {
-        "name": "TREE_1",
+    "TREE_CENTRAL_LOG_1": {
+        "name": "TREE_CENTRAL_LOG_1",
         "solid": false,
         "breakable": true,
         "endurance": 40,
         "required_strength": 1,
         "index": 6
     },
-    "TREE_2": {
-        "name": "TREE_2",
+    "TREE_CENTRAL_LOG_2": {
+        "name": "TREE_CENTRAL_LOG_2",
         "solid": false,
         "breakable": true,
         "endurance": 40,
         "required_strength": 1,
         "index": 7
     },
-    "TREE_3": {
-        "name": "TREE_3",
+    "TREE_CENTRAL_BRANCH_LEFT": {
+        "name": "TREE_CENTRAL_BRANCH_LEFT",
         "solid": false,
         "breakable": true,
         "endurance": 40,
         "required_strength": 1,
         "index": 8
     },
-    "TREE_4": {
-        "name": "TREE_4",
+    "TREE_BASE_RIGHT": {
+        "name": "TREE_BASE_RIGHT",
         "solid": false,
         "breakable": true,
         "endurance": 40,
         "required_strength": 1,
         "index": 9
     },
-    "TREE_5": {
-        "name": "TREE_5",
+    "TREE_ROOTS_RIGHT": {
+        "name": "TREE_ROOTS_RIGHT",
         "solid": false,
         "breakable": true,
         "endurance": 40,
         "required_strength": 1,
         "index": 10
     },
-    "TREE_6": {
-        "name": "TREE_6",
+    "TREE_BRANCH_LEFT": {
+        "name": "TREE_BRANCH_LEFT",
         "solid": false,
         "breakable": true,
         "endurance": 40,
         "required_strength": 1,
         "index": 11
+    },
+    "TREE_BRANCH_RIGHT": {
+        "name": "TREE_BRANCH_RIGHT",
+        "solid": false,
+        "breakable": true,
+        "endurance": 40,
+        "required_strength": 1,
+        "index": 12
+    },
+    "TREE_CENTRAL_BRANCH_RIGHT": {
+        "name": "TREE_CENTRAL_BRANCH_RIGHT",
+        "solid": false,
+        "breakable": true,
+        "endurance": 40,
+        "required_strength": 1,
+        "index": 13
+    },
+    "TREE_TOP_LOG": {
+        "name": "TREE_TOP_LOG",
+        "solid": false,
+        "breakable": true,
+        "endurance": 40,
+        "required_strength": 1,
+        "index": 14
+    },
+    "TREE_LEAVES_CORNER_BOTTOM_LEFT": {
+        "name": "TREE_LEAVES_CORNER_BOTTOM_LEFT",
+        "solid": false,
+        "breakable": true,
+        "endurance": 40,
+        "required_strength": 1,
+        "index": 15
+    },
+    "TREE_LEAVES_CORNER_TOP_LEFT": {
+        "name": "TREE_LEAVES_CORNER_TOP_LEFT",
+        "solid": false,
+        "breakable": true,
+        "endurance": 40,
+        "required_strength": 1,
+        "index": 16
+    },
+    "TREE_LEAVES_CORNER_BOTTOM_RIGHT": {
+        "name": "TREE_LEAVES_CORNER_BOTTOM_RIGHT",
+        "solid": false,
+        "breakable": true,
+        "endurance": 40,
+        "required_strength": 1,
+        "index": 17
+    },
+    "TREE_LEAVES_CORNER_TOP_RIGHT": {
+        "name": "TREE_LEAVES_CORNER_TOP_RIGHT",
+        "solid": false,
+        "breakable": true,
+        "endurance": 40,
+        "required_strength": 1,
+        "index": 18
+    },
+    "TREE_LEAVES_TOP_CENTRAL": {
+        "name": "TREE_LEAVES_TOP_CENTRAL",
+        "solid": false,
+        "breakable": true,
+        "endurance": 40,
+        "required_strength": 1,
+        "index": 19
+    },
+    "TREE_LEAVES_CENTRAL_RIGHT": {
+        "name": "TREE_LEAVES_CENTRAL_RIGHT",
+        "solid": false,
+        "breakable": true,
+        "endurance": 40,
+        "required_strength": 1,
+        "index": 20
+    },
+    "TREE_LEAVES_CENTRAL_LEFT": {
+        "name": "TREE_LEAVES_CENTRAL_LEFT",
+        "solid": false,
+        "breakable": true,
+        "endurance": 40,
+        "required_strength": 1,
+        "index": 21
+    },
+    "TREE_LEAVES_CENTRAL": {
+        "name": "TREE_LEAVES_CENTRAL",
+        "solid": false,
+        "breakable": true,
+        "endurance": 40,
+        "required_strength": 1,
+        "index": 22
     }
 }

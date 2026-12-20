@@ -117,7 +117,6 @@ export default class Player {
     breakTile(x, y) {
         const row = Math.floor(y / this.game.constants.TILE_SIZE)
         const column = Math.floor(x / this.game.constants.TILE_SIZE)
-
         this.game.worldManager.editWorld(row, column, "AIR")
     }
 

@@ -37,7 +37,7 @@ export default class Game {
         this.frame = 0 // counts up each frame
 
         this.bg = new Image()
-        this.bg.src =  "src/assets/images/background_test.png"
+        this.bg.src =  "src/assets/images/background.png"
     }
 
     async initGame() {
