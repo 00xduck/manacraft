@@ -12,6 +12,7 @@ export default class Game {
 
         this.tick = 0
         this.players = new Map()
+        this.input = null
 
     
         this.tileData = null

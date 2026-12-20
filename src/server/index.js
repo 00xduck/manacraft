@@ -34,11 +34,11 @@ wss.on("connection", (ws) => { // when client connects
         let msg = JSON.parse(raw.toString())
 
         if(msg.type === "input") {
-            player.input = {
-                left: {input: msg.left},
-                right: {input: msg.right},
-                jump: {input: msg.jump},
-                click: msg.click
+            game.input = {
+                left: { pressed: msg.input.left.pressed},
+                right: { pressed: msg.input.right.pressed},
+                jump: { pressed: msg.input.jump.pressed, justPressed: msg.input.jump.justPressed},
+                click: { pressed: msg.input.left.pressed, x: msg.input.click.x, y: msg.input.click.y, button: msg.input.click.button},
             }
         }
     })

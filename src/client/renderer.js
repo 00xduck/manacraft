@@ -33,7 +33,11 @@ export default class Renderer {
     drawTile(x,y,tile) {
         this.ctx.drawImage(this.tiles_spritesheet, ((tile.index - 1) % TILE_SHEET_COLS) *  TILE_SIZE, Math.floor((tile.index - 1) / TILE_SHEET_COLS) * TILE_SIZE, TILE_SIZE, TILE_SIZE, x, y, TILE_SIZE, TILE_SIZE)
 
-        if(DEV_TOOLS.TILE_BORDERS) {
+        if(DEV_TOOLS.TILE_BORDERS && tile.name !== "AIR") {
+            this.ctx.lineWidth = 1;
+            this.ctx.strokeStyle = '#00000047';
+            this.ctx.strokeRect(x, y, TILE_SIZE, TILE_SIZE);
+        }else if(DEV_TOOLS.AIR_BORDERS) {
             this.ctx.lineWidth = 1;
             this.ctx.strokeStyle = '#00000047';
             this.ctx.strokeRect(x, y, TILE_SIZE, TILE_SIZE);

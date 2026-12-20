@@ -30,5 +30,69 @@
         "endurance": 40,
         "required_strength": 1,
         "index": 3
+    },
+    "COAL_ORE": {
+        "name": "COAL_ORE",
+        "solid": true,
+        "breakable": true,
+        "endurance": 40,
+        "required_strength": 1,
+        "index": 4
+    },
+    "STONE_BRICKS": {
+        "name": "STONE_BRICKS",
+        "solid": true,
+        "breakable": true,
+        "endurance": 40,
+        "required_strength": 1,
+        "index": 5
+    },
+    "TREE_1": {
+        "name": "TREE_1",
+        "solid": false,
+        "breakable": true,
+        "endurance": 40,
+        "required_strength": 1,
+        "index": 6
+    },
+    "TREE_2": {
+        "name": "TREE_2",
+        "solid": false,
+        "breakable": true,
+        "endurance": 40,
+        "required_strength": 1,
+        "index": 7
+    },
+    "TREE_3": {
+        "name": "TREE_3",
+        "solid": false,
+        "breakable": true,
+        "endurance": 40,
+        "required_strength": 1,
+        "index": 8
+    },
+    "TREE_4": {
+        "name": "TREE_4",
+        "solid": false,
+        "breakable": true,
+        "endurance": 40,
+        "required_strength": 1,
+        "index": 9
+    },
+    "TREE_5": {
+        "name": "TREE_5",
+        "solid": false,
+        "breakable": true,
+        "endurance": 40,
+        "required_strength": 1,
+        "index": 10
+    },
+    "TREE_6": {
+        "name": "TREE_6",
+        "solid": false,
+        "breakable": true,
+        "endurance": 40,
+        "required_strength": 1,
+        "index": 11
     }
 }

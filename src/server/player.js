@@ -45,26 +45,8 @@ export default class Player {
     }
 
     simulate() {
-        if(this.input.left.input) {
-            this.run("left")
-        }else if(this.input.right.input) {
-            this.run("right")
-        }
-        
-        if(this.input.jump.input) {
-            this.jump()
-        }
-        if(this.input.click?.input) {
-            if(this.input.click?.button === "left") this.breakTile(this.input.click.x, this.input.click.y)
-            else if(this.input.click?.button === "right") this.placeTile(this.input.click.x, this.input.click.y)        
-        }
+        this.handleInput()
 
-        this.input = {
-            left: {input: false},
-            right: {input: false},
-            jump: {input: false},
-            click: {input: false, x: 0, y: 0, click: null}
-        }
         // gravity
         this.velocity.y += this.gravity * this.game.dt
         this.velocity.y = Math.min(this.velocity.y, this.maxFallSpeed) // limit fall speed
@@ -86,6 +68,28 @@ export default class Player {
         this.checkYCollision()
 
         this.checkCollision()
+    }
+
+    handleInput() {
+        if(!this.game.input) return;
+
+        if(this.game.input.left.pressed) {
+            this.run("left")
+        }
+        if(this.game.input.right.pressed) {
+            this.run("right")
+        }
+
+        if(this.game.input.jump.pressed && this.game.input.jump.justPressed) {
+            this.jump()
+        }
+
+        if(this.game.input.click.pressed) {
+            if(this.game.input.click.button === "left") this.breakTile(this.game.input.click.x, this.game.input.click.y)
+            else if(this.game.input.click.button === "right") this.placeTile(this.game.input.click.x, this.game.input.click.y)
+        }
+
+        this.game.input = null
     }
 
     run(direc) {
@@ -120,6 +124,8 @@ export default class Player {
     placeTile(x, y) {
         const row = Math.floor(y / this.game.constants.TILE_SIZE)
         const column = Math.floor(x / this.game.constants.TILE_SIZE)
+
+        if(!this.game.worldManager.tileWorld[row] || !this.game.worldManager.tileWorld[row][column]) return;
 
         if(this.game.worldManager.tileWorld[row][column].name === "AIR") {
             this.game.worldManager.editWorld(row, column, this.currentTile)

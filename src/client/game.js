@@ -43,6 +43,14 @@ export default class Game {
     async initGame() {
         // connect to server
         this.network.connect()
+
+        let raw = await this.helperFunctions.loadTileData()
+
+        this.tileData = raw
+
+        for (const val of Object.values(raw)) { 
+            this.tileData[val.index] = val;
+        }
     }
 
     update = (timestamp) => {
@@ -52,8 +60,6 @@ export default class Game {
             this.lastTime = timestamp
 
             this.FPS = 1 / deltaTime
-
-            this.events.checkInput(deltaTime) // check if any input occured
 
             this.camera.follow(this.player)
 

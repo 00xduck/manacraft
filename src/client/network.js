@@ -7,6 +7,7 @@ export default class Network {
         this.playerID = null
 
         this.ticks = 0
+        this.clientTicks = 0
         this.lastTickTime = Date.now()
         this.tps = 0
 
@@ -40,16 +41,11 @@ export default class Network {
                 // apply player changes
                 msg.players.forEach(player => {
                     if(player.id === this.playerID) {
-                        this.game.player.velocity.x = player.velocity.x
-                        this.game.player.velocity.y = player.velocity.y
-                        this.game.player.x = player.x
-                        this.game.player.y = player.y
-                        this.game.player.onGround = player.onGround
+                        this.game.player.applyServerState(player)
                     }
                 })
 
                 if(msg.worldChanges.length > 0) {
-                    console.log(msg.worldChanges)
                     msg.worldChanges.forEach(change => {
                         this.game.world[change.row][change.column] = change.tile
                     })
@@ -65,16 +61,19 @@ export default class Network {
         })
     }
 
-    sendInput(input) {
+    sendInput() {
         if(this.ws.readyState !== WebSocket.OPEN) return;
 
         this.ws.send(
             JSON.stringify({
                 type: "input",
-                left: input.left,
-                right: input.right,
-                jump: input.jump,
-                click: input.click
+                tick: this.clientTicks,
+                input: {
+                    left: { pressed: this.game.events.keys.left.pressed},
+                    right: { pressed: this.game.events.keys.right.pressed},
+                    jump: { pressed: this.game.events.keys.jump.pressed, justPressed: this.game.events.keys.jump.justPressed},
+                    click: { pressed: this.game.events.keys.left.pressed, x: this.game.events.keys.click.x, y: this.game.events.keys.click.y, button: this.game.events.keys.click.button},
+                }
             })
         )
     }
