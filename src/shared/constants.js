@@ -12,7 +12,7 @@ export const PORT = 3000
 export let DEV_TOOLS = {
     TILE_BORDERS: true, // draw borders around all tiles except air
     AIR_BORDERS: false, // draw borders around air tiles
-    SHOW_HITBOXES: true, // show all hitboxes
+    SHOW_HITBOXES: false, // show all hitboxes
     DEBUG_VALUES: true // show different values such as coordinates or FPS
 }
 

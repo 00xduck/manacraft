@@ -4,9 +4,9 @@ import helperFunctions from "../shared/helperFunctions.js"
 import { readFile } from "node:fs/promises";
 
 export default class Game {
-    constructor(TICK_MS) {
-        this.TICK_MS = TICK_MS
-        this.dt = this.TICK_MS / 1000
+    constructor(TICK_RATE) {
+        this.TICK_MS = 1000 / TICK_RATE
+        this.dt = 1 / TICK_RATE
 
         this.constants = constants
 
@@ -16,6 +16,7 @@ export default class Game {
 
     
         this.tileData = null
+        this.itemData = null
         this.worldManager = new WorldManager(this.constants.test_world, this);
         this.helperFunctions = new helperFunctions()
 
@@ -35,6 +36,19 @@ export default class Game {
 
         for (const val of Object.values(raw)) { 
             this.tileData[val.index] = val;
+        }
+
+        const rawItem = JSON.parse(
+            await readFile(
+                new URL("../assets/data/items.json", import.meta.url),
+                "utf-8"
+            )
+        );
+
+        this.itemData = rawItem
+
+        for (const val of Object.values(rawItem)) { 
+            this.itemData[val.index] = val;
         }
     }
 

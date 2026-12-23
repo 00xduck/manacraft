@@ -1,6 +1,7 @@
 node_modules/
 dist/
 package-lock.json
+bugs&ideas.txt
 .env
 .DS_Store
 *.log

@@ -4,13 +4,14 @@ import Game from "./game.js"
 import constants from "../shared/constants.js"
 
 const PORT = constants.PORT;
-const TICK_MS = 50; // how many ms between ticks
+const TICK_RATE = 60
+const TICK_MS = 1000 / TICK_RATE // how many ms between ticks
 
 const wss = new WebSocketServer({port: PORT})
 
 console.log("Server startet on: ws://localhost:" + PORT)
 
-const game = new Game(TICK_MS)
+const game = new Game(TICK_RATE)
 
 wss.on("connection", (ws) => { // when client connects
     const uuid = crypto.randomUUID(); // create unique identifier
@@ -32,13 +33,12 @@ wss.on("connection", (ws) => { // when client connects
 
     ws.on("message", raw => { // receiving messages from the client
         let msg = JSON.parse(raw.toString())
-
         if(msg.type === "input") {
             game.input = {
                 left: { pressed: msg.input.left.pressed},
                 right: { pressed: msg.input.right.pressed},
                 jump: { pressed: msg.input.jump.pressed, justPressed: msg.input.jump.justPressed},
-                click: { pressed: msg.input.left.pressed, x: msg.input.click.x, y: msg.input.click.y, button: msg.input.click.button},
+                click: { pressed: msg.input.click.pressed, x: msg.input.click.x, y: msg.input.click.y, button: msg.input.click.button},
             }
         }
     })

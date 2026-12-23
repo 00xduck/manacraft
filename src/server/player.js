@@ -10,18 +10,18 @@ export default class Player {
         this.currentTile = "DIRT"
 
         // movement variables
-        this.acceleration = 45
+        this.acceleration = 175
         this.friction = 0.05
-        this.maxSpeed = 180
+        this.maxSpeed = 300
 
-        this.gravity = 80
+        this.gravity = 300
 
-        this.jumpStrength = -100
-        this.maxFallSpeed = 500
+        this.jumpStrength = -150
+        this.maxFallSpeed = 400
         this.onGround = false
-        this.jumpCooldown = 0.2 // 200 ms
+        this.jumpCooldown = 0 // 200 ms
         this.jumpCooldownTally = 0
-        this.coyoteTime = 6
+        this.coyoteTime = 0.1
         this.coyoteTimeTally = this.coyoteTime
         this.velocity = {
             x: 0,
@@ -55,7 +55,7 @@ export default class Player {
             this.coyoteTimeTally = Math.max(0, this.coyoteTimeTally - this.game.dt)
         }
         // jump cooldown
-        if(this.jumpCooldownTally > 0) this.jumpCooldownTally = Math.max(0, this.jumpCooldownTally - 1)
+        if(this.jumpCooldownTally > 0) this.jumpCooldownTally = Math.max(0, this.jumpCooldownTally - this.game.dt)
 
         // friction
         this.velocity.x *= Math.pow(this.friction, this.game.dt)

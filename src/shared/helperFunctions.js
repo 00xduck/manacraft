@@ -8,12 +8,31 @@ export default class helperFunctions {
         )
     }
 
-     async loadTileData() {
+    async loadTileData() {
         const res = await fetch("./src/assets/data/tiles.json")
 
-        return await res.json()
+        let raw = await res.json()
+        let tileData = raw
+
+        for (const val of Object.values(raw)) { 
+            tileData[val.index] = val;
+        }
+
+        return tileData
     }
 
+    async loadItemData() {
+        const res = await fetch("./src/assets/data/items.json")
+
+        let raw = await res.json()
+        let itemData = raw
+
+        for (const val of Object.values(raw)) { 
+            itemData[val.index] = val;
+        }
+
+        return itemData
+    }
     convertToWorldTile(tileName, tileData) {
         return {name: tileData[tileName].name, endurance: tileData[tileName].endurance, index: tileData[tileName].index}
     }

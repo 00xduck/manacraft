@@ -63,7 +63,6 @@ export default class Network {
 
     sendInput() {
         if(this.ws.readyState !== WebSocket.OPEN) return;
-
         this.ws.send(
             JSON.stringify({
                 type: "input",
@@ -72,7 +71,7 @@ export default class Network {
                     left: { pressed: this.game.events.keys.left.pressed},
                     right: { pressed: this.game.events.keys.right.pressed},
                     jump: { pressed: this.game.events.keys.jump.pressed, justPressed: this.game.events.keys.jump.justPressed},
-                    click: { pressed: this.game.events.keys.left.pressed, x: this.game.events.keys.click.x, y: this.game.events.keys.click.y, button: this.game.events.keys.click.button},
+                    click: { pressed: this.game.events.keys.click.pressed, x: this.game.events.keys.click.x, y: this.game.events.keys.click.y, button: this.game.events.keys.click.button},
                 }
             })
         )

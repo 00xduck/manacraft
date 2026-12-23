@@ -8,6 +8,10 @@ export default class events {
     addAllEvents() {
         document.addEventListener("contextmenu", (e) => e.preventDefault());
 
+        addEventListener("mousemove", e => {
+            game.mousePos = {x: e.clientX, y: e.clientY}
+        })
+
         addEventListener("keydown", (e) => {
             if(e.code === "KeyA") this.keys.left.pressed = true
 
@@ -17,6 +21,10 @@ export default class events {
                 if(!this.keys.jump.pressed) this.keys.jump.justPressed = true
 
                 this.keys.jump.pressed = true
+            }
+
+            if(e.code === "KeyE") {
+                this.game.HUD.toggleMenu("inventory")
             }
         })
 

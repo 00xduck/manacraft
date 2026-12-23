@@ -1,3 +1,5 @@
+import Inventory from "./inventory.js"
+
 export default class Player  {
     constructor(ctx, camera, game) {
         this.x = 100
@@ -8,7 +10,7 @@ export default class Player  {
         this.friction = 0.05
         this.maxSpeed = 180
 
-        this.gravity = 80
+        this.gravity = 150
 
         this.jumpStrength = -100
         this.maxFallSpeed = 500
@@ -23,7 +25,10 @@ export default class Player  {
         }
 
         this.accumulator = 0
-        this.dt = 0.05 // same dt as in the server
+        this.dt = 1 / 60 // same dt as in the server
+        this.ticks = 0
+        this.lastTickTime = Date.now()
+        this.ups = 0
 
         // rendering
         this.rendering = {
@@ -81,11 +86,14 @@ export default class Player  {
         this.currentFrame = 0
         this.DefaultStaggerFrames = 18
 
+
         this.currentBlock = "GRASS"
         
         this.camera = camera
         this.ctx = ctx
         this.game = game
+        
+        this.inventory = new Inventory(this.game)
 
         this.initAnimations()
     }
@@ -95,12 +103,21 @@ export default class Player  {
         // run one tick
         this.accumulator += deltaTime
         while(this.accumulator >= this.dt) {
+            const now = Date.now()
+            const delta = now - this.lastTickTime
+            if(delta >= 1000) {
+                this.ups = this.ticks / (delta / 1000)
+
+                this.ticks = 0
+                this.lastTickTime = now
+            }
             //this.simulatePlayer(this.dt)
 
             // handle input
             this.game.network.sendInput() // send input
             this.game.events.resetInput()
-           
+
+            this.ticks++
             this.game.network.clientTicks++
             this.accumulator -= this.dt
         }
@@ -150,14 +167,15 @@ export default class Player  {
             this.game.ctx_ui.textAlign = "left"
             this.game.ctx_ui.textBaseline = "top"
             
-            this.game.ctx_ui.fillText("Animation: " + this.currentAnimation, 20, 50)
-            this.game.ctx_ui.fillText("Frame: " + this.currentFrame, 20, 75)
-            this.game.ctx_ui.fillText("X-Velocity: " + (Math.round(this.velocity.x * 100) / 100), 20, 100)
-            this.game.ctx_ui.fillText("Y-Velocity: " + (Math.round(this.velocity.y * 100) / 100), 20, 125)
-            this.game.ctx_ui.fillText("FPS: " + Math.round(this.game.FPS), 20, 150)
-            this.game.ctx_ui.fillText("TPS: " + Math.round(this.game.network.tps), 20, 175)
-            this.game.ctx_ui.fillText("X: " + Math.round(this.x), 20, 200)
-            this.game.ctx_ui.fillText("Y: " + Math.round(this.y), 20, 225)
+            this.game.ctx_ui.fillText("Animation: " + this.currentAnimation, 150, 50)
+            this.game.ctx_ui.fillText("Frame: " + this.currentFrame, 150, 75)
+            this.game.ctx_ui.fillText("X-Velocity: " + (Math.round(this.velocity.x * 100) / 100), 150, 100)
+            this.game.ctx_ui.fillText("Y-Velocity: " + (Math.round(this.velocity.y * 100) / 100), 150, 125)
+            this.game.ctx_ui.fillText("FPS: " + Math.round(this.game.FPS), 150, 150)
+            this.game.ctx_ui.fillText("UPS: " + Math.round(this.ups), 150, 175)
+            this.game.ctx_ui.fillText("TPS: " + Math.round(this.game.network.tps), 150, 200)
+            this.game.ctx_ui.fillText("X: " + Math.round(this.x), 150, 225)
+            this.game.ctx_ui.fillText("Y: " + Math.round(this.y), 150, 250)
         }
     }
 
@@ -208,8 +226,18 @@ export default class Player  {
         if(!this.onGround) {
             if(this.velocity.y > 0 || this.jumpAnimationPlayed) {
                 this.changeAnimation("fall")
+                if(this.velocity.x > 10) {
+                    this.rendering.lastDirec = "right"
+                }else {
+                    this.rendering.lastDirec = "left"
+                }
             }else {
                 this.changeAnimation("jump")
+                if(this.velocity.x > 10) {
+                    this.rendering.lastDirec = "right"
+                }else {
+                    this.rendering.lastDirec = "left"
+                }
             }
         }else {
             this.jumpAnimationPlayed = false
